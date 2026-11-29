@@ -4695,5 +4695,40 @@
       }
     ],
     "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
+  },
+  {
+    "guid": "e2e72052-d7cc-4214-946e-2be784eff975",
+    "title": "29 de noviembre — Elecciones generales y la muerte de Mike Love",
+    "description": "La televisión emite una programación especial por las elecciones generales de este veintinueve de noviembre. Además, se confirma la muerte a los ochenta y cinco años de Mike Love, vocalista y cofundador de los Beach Boys. Por otra parte, Adam Driver se unirá a Jenna Ortega en el nuevo drama postapocalíptico titulado Lily May B.",
+    "pub_date": "2026-11-29T07:47:20.592132+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-11-29.mp3",
+    "file_size": 4517490,
+    "duration_seconds": 375,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 26970
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 151948
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 250838
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 322214
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 369250
+      }
+    ]
   }
 ]
