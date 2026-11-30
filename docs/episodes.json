@@ -4730,5 +4730,40 @@
         "start_ms": 369250
       }
     ]
+  },
+  {
+    "guid": "cef1e653-11bf-4b22-9447-e747f726c286",
+    "title": "30 de noviembre — Antena tres lidera las audiencias de televisión",
+    "description": "Antena tres lidera la jornada de ayer con un trece coma seis por ciento de cuota de pantalla gracias a su franja de tarde y horario estelar. La tecnología militar de bajo coste trastorna el poder disuasorio al destruir un tanque con un dron. Además, Los juegos del hambre: Amanecer en la cosecha sigue liderando la taquilla mundial.",
+    "pub_date": "2026-11-30T07:47:14.873565+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-11-30.mp3",
+    "file_size": 4658064,
+    "duration_seconds": 387,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 16469
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 169453
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 273814
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 328563
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 380952
+      }
+    ]
   }
 ]
