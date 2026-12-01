@@ -4765,5 +4765,40 @@
         "start_ms": 380952
       }
     ]
+  },
+  {
+    "guid": "49dde983-b1f8-4244-9427-149846d3aade",
+    "title": "1 de diciembre — Antena Tres lidera las audiencias y dimite Pedro Sanchez",
+    "description": "Antena Tres se corona como la cadena líder de la jornada superando su acumulado mensual. La jornada electoral deja un terremoto televisivo que provoca la dimisión de Pedro Sánchez como líder del PSOE. Además, Anthropic retrasa el entrenamiento de su próximo modelo de inteligencia artificial para centrarse en la seguridad.",
+    "pub_date": "2026-12-01T07:47:16.524749+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-01.mp3",
+    "file_size": 4827508,
+    "duration_seconds": 401,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17540
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 138088
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 246827
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 313882
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 395046
+      }
+    ]
   }
 ]
