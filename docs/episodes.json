@@ -4800,5 +4800,40 @@
         "start_ms": 395046
       }
     ]
+  },
+  {
+    "guid": "8814ded9-7f8a-43f2-9d90-c622e431ddd8",
+    "title": "2 de diciembre — Antena Tres lidera las audiencias y la actualidad televisiva",
+    "description": "Antena Tres se sitúa al frente de la jornada de ayer y recupera el liderazgo mensual de noviembre por la mínima. Mientras tanto, Google permite desactivar el entrenamiento de su IA sin perder el historial y Estopa bate un récord histórico en España.",
+    "pub_date": "2026-12-02T07:47:03.509423+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-02.mp3",
+    "file_size": 5089202,
+    "duration_seconds": 423,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 22529
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 144115
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 246018
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 315149
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 416829
+      }
+    ]
   }
 ]

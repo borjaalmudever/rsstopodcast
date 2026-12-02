@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Tue, 01 Dec 2026 07:51:04 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 07:51:14 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>2 de diciembre — Antena Tres lidera las audiencias y la actualidad televisiva</title>
+      <description>Antena Tres se sitúa al frente de la jornada de ayer y recupera el liderazgo mensual de noviembre por la mínima. Mientras tanto, Google permite desactivar el entrenamiento de su IA sin perder el historial y Estopa bate un récord histórico en España.</description>
+      <pubDate>Wed, 02 Dec 2026 07:47:03 +0000</pubDate>
+      <guid isPermaLink="false">8814ded9-7f8a-43f2-9d90-c622e431ddd8</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-02.mp3" length="5089202" type="audio/mpeg" />
+      <itunes:duration>00:07:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>1 de diciembre — Antena Tres lidera las audiencias y dimite Pedro Sanchez</title>
       <description>Antena Tres se corona como la cadena líder de la jornada superando su acumulado mensual. La jornada electoral deja un terremoto televisivo que provoca la dimisión de Pedro Sánchez como líder del PSOE. Además, Anthropic retrasa el entrenamiento de su próximo modelo de inteligencia artificial para centrarse en la seguridad.</description>
