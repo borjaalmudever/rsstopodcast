@@ -4835,5 +4835,40 @@
         "start_ms": 416829
       }
     ]
+  },
+  {
+    "guid": "ddb27cab-13c2-4041-8a82-5aa0c1b809e9",
+    "title": "3 de diciembre — Antena Tres lidera audiencias y Dune tres ya tiene fecha",
+    "description": "Antena Tres se impone en las audiencias de televisión con El Hormiguero liderando el prime time. Europa impulsa un fondo tecnológico millonario para reducir su dependencia exterior. Además, la tercera entrega de la saga Dune llegará a los cines en diciembre.",
+    "pub_date": "2026-12-03T07:46:58.700764+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-03.mp3",
+    "file_size": 5699824,
+    "duration_seconds": 474,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 19316
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 156061
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 266050
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 343988
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 467658
+      }
+    ]
   }
 ]
