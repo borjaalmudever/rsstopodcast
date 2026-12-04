@@ -4870,5 +4870,40 @@
         "start_ms": 467658
       }
     ]
+  },
+  {
+    "guid": "af0718fe-6571-44fa-8ebf-54a24758bb21",
+    "title": "4 de diciembre — Antena tres lidera las audiencias con Isabel Díaz Ayuso",
+    "description": "Antena tres se consolida como líder de audiencia gracias al éxito de programas como El Hormiguero y la visita de Isabel Díaz Ayuso. En el ámbito cultural, se anuncian grandes giras internacionales para el verano de dos mil veintisiete como las de Jennifer Lopez y Bruno Mars. Además, la cartelera cinematográfica se renueva con estrenos como Noche de paz dos y la llegada de la última temporada de The Morning Show.",
+    "pub_date": "2026-12-04T07:47:11.985210+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-04.mp3",
+    "file_size": 6013607,
+    "duration_seconds": 500,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18428
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 167694
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 262041
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 384939
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 493782
+      }
+    ]
   }
 ]

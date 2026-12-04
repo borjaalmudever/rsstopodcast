@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Thu, 03 Dec 2026 07:51:45 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 07:53:33 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>4 de diciembre — Antena tres lidera las audiencias con Isabel Díaz Ayuso</title>
+      <description>Antena tres se consolida como líder de audiencia gracias al éxito de programas como El Hormiguero y la visita de Isabel Díaz Ayuso. En el ámbito cultural, se anuncian grandes giras internacionales para el verano de dos mil veintisiete como las de Jennifer Lopez y Bruno Mars. Además, la cartelera cinematográfica se renueva con estrenos como Noche de paz dos y la llegada de la última temporada de The Morning Show.</description>
+      <pubDate>Fri, 04 Dec 2026 07:47:11 +0000</pubDate>
+      <guid isPermaLink="false">af0718fe-6571-44fa-8ebf-54a24758bb21</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-04.mp3" length="6013607" type="audio/mpeg" />
+      <itunes:duration>00:08:20</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>3 de diciembre — Antena Tres lidera audiencias y Dune tres ya tiene fecha</title>
       <description>Antena Tres se impone en las audiencias de televisión con El Hormiguero liderando el prime time. Europa impulsa un fondo tecnológico millonario para reducir su dependencia exterior. Además, la tercera entrega de la saga Dune llegará a los cines en diciembre.</description>
