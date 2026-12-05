@@ -4905,5 +4905,40 @@
         "start_ms": 493782
       }
     ]
+  },
+  {
+    "guid": "5ac0fcfd-0048-4ebe-9259-974106ca30d2",
+    "title": "5 de diciembre — Antena Tres lidera audiencias y Pedroche repetirá en Nochevieja",
+    "description": "Antena Tres se impone como la cadena líder del día y del mes con un trece coma ocho por ciento de share. Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a presentar las Campanadas de Nochevieja. Además, YouTube planea retirar la monetización a la música creada íntegramente con inteligencia artificial.",
+    "pub_date": "2026-12-05T07:46:49.063914+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-05.mp3",
+    "file_size": 5167962,
+    "duration_seconds": 430,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 19394
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 138579
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 239875
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 323340
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 423381
+      }
+    ]
   }
 ]

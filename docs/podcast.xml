@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Fri, 04 Dec 2026 07:53:33 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:51:04 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>5 de diciembre — Antena Tres lidera audiencias y Pedroche repetirá en Nochevieja</title>
+      <description>Antena Tres se impone como la cadena líder del día y del mes con un trece coma ocho por ciento de share. Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a presentar las Campanadas de Nochevieja. Además, YouTube planea retirar la monetización a la música creada íntegramente con inteligencia artificial.</description>
+      <pubDate>Sat, 05 Dec 2026 07:46:49 +0000</pubDate>
+      <guid isPermaLink="false">5ac0fcfd-0048-4ebe-9259-974106ca30d2</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-05.mp3" length="5167962" type="audio/mpeg" />
+      <itunes:duration>00:07:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>4 de diciembre — Antena tres lidera las audiencias con Isabel Díaz Ayuso</title>
       <description>Antena tres se consolida como líder de audiencia gracias al éxito de programas como El Hormiguero y la visita de Isabel Díaz Ayuso. En el ámbito cultural, se anuncian grandes giras internacionales para el verano de dos mil veintisiete como las de Jennifer Lopez y Bruno Mars. Además, la cartelera cinematográfica se renueva con estrenos como Noche de paz dos y la llegada de la última temporada de The Morning Show.</description>
