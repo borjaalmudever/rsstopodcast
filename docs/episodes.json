@@ -4940,5 +4940,33 @@
         "start_ms": 423381
       }
     ]
+  },
+  {
+    "guid": "6da5aae6-1ce3-4aaa-a649-13808e5b31b3",
+    "title": "5 de diciembre — EDICIÓN SUBSTACK",
+    "description": "Descubre las herramientas online y las reflexiones digitales más destacadas de la semana en Substack. Hablamos del proyecto Tinipedia en Wikipedia, la nueva aplicación Claude Sheets de Anthropic y la influencia de Twitch en el lenguaje. Además, analizamos cuestiones de accesibilidad en la autenticación multifactor y repasamos la actualidad de varios creadores de contenido.",
+    "pub_date": "2026-12-05T11:02:46.554033+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-05.mp3",
+    "file_size": 4009389,
+    "duration_seconds": 333,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "HERRAMIENTAS ONLINE",
+        "start_ms": 12722
+      },
+      {
+        "title": "REFLEXIONES DIGITALES",
+        "start_ms": 25705
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 326941
+      }
+    ],
+    "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
   }
 ]

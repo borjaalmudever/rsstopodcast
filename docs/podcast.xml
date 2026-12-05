@@ -14,9 +14,19 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 05 Dec 2026 07:51:04 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 11:06:01 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>5 de diciembre — EDICIÓN SUBSTACK</title>
+      <description>Descubre las herramientas online y las reflexiones digitales más destacadas de la semana en Substack. Hablamos del proyecto Tinipedia en Wikipedia, la nueva aplicación Claude Sheets de Anthropic y la influencia de Twitch en el lenguaje. Además, analizamos cuestiones de accesibilidad en la autenticación multifactor y repasamos la actualidad de varios creadores de contenido.</description>
+      <pubDate>Sat, 05 Dec 2026 11:02:46 +0000</pubDate>
+      <guid isPermaLink="false">6da5aae6-1ce3-4aaa-a649-13808e5b31b3</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-05.mp3" length="4009389" type="audio/mpeg" />
+      <itunes:duration>00:05:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg" />
+    </item>
     <item>
       <title>5 de diciembre — Antena Tres lidera audiencias y Pedroche repetirá en Nochevieja</title>
       <description>Antena Tres se impone como la cadena líder del día y del mes con un trece coma ocho por ciento de share. Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a presentar las Campanadas de Nochevieja. Además, YouTube planea retirar la monetización a la música creada íntegramente con inteligencia artificial.</description>
