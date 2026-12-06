@@ -4968,5 +4968,40 @@
       }
     ],
     "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
+  },
+  {
+    "guid": "f6ca5a7b-65f0-408a-b643-0af0834fd040",
+    "title": "6 de diciembre — Pedroche y Chicote repiten en las Campanadas de Nochevieja",
+    "description": "Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a dar las Campanadas desde la Puerta del Sol. Además, Canal Sur retransmitirá por primera vez desde Ceuta y OpenAI con Anthropic alertan de fallos graves en la seguridad de internet.",
+    "pub_date": "2026-12-06T07:46:52.011385+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-06.mp3",
+    "file_size": 5439698,
+    "duration_seconds": 452,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17514
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 139213
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 270269
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 353621
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 446001
+      }
+    ]
   }
 ]

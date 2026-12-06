@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 05 Dec 2026 11:06:01 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 07:51:03 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>6 de diciembre — Pedroche y Chicote repiten en las Campanadas de Nochevieja</title>
+      <description>Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a dar las Campanadas desde la Puerta del Sol. Además, Canal Sur retransmitirá por primera vez desde Ceuta y OpenAI con Anthropic alertan de fallos graves en la seguridad de internet.</description>
+      <pubDate>Sun, 06 Dec 2026 07:46:52 +0000</pubDate>
+      <guid isPermaLink="false">f6ca5a7b-65f0-408a-b643-0af0834fd040</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-06.mp3" length="5439698" type="audio/mpeg" />
+      <itunes:duration>00:07:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>5 de diciembre — EDICIÓN SUBSTACK</title>
       <description>Descubre las herramientas online y las reflexiones digitales más destacadas de la semana en Substack. Hablamos del proyecto Tinipedia en Wikipedia, la nueva aplicación Claude Sheets de Anthropic y la influencia de Twitch en el lenguaje. Además, analizamos cuestiones de accesibilidad en la autenticación multifactor y repasamos la actualidad de varios creadores de contenido.</description>
