@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sun, 06 Dec 2026 07:51:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 07:51:35 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>7 de diciembre — Antena tres lidera las audiencias y Eduardo Casanova estrena Sidosa</title>
+      <description>Antena tres se corona como la cadena líder del día y del mes mientras laSexta estrena en abierto el aclamado documental Sidosa. Además, la administración de Estados Unidos utilizó fondos de TikTok para su remodelación de Washington y Taylor Swift acapara miradas en un acto de Toy Story cinco.</description>
+      <pubDate>Mon, 07 Dec 2026 07:47:02 +0000</pubDate>
+      <guid isPermaLink="false">daa34666-fc2b-40db-8188-6c4811b5c1b1</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-07.mp3" length="5862364" type="audio/mpeg" />
+      <itunes:duration>00:08:07</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>6 de diciembre — Pedroche y Chicote repiten en las Campanadas de Nochevieja</title>
       <description>Atresmedia confirma que Cristina Pedroche y Alberto Chicote volverán a dar las Campanadas desde la Puerta del Sol. Además, Canal Sur retransmitirá por primera vez desde Ceuta y OpenAI con Anthropic alertan de fallos graves en la seguridad de internet.</description>

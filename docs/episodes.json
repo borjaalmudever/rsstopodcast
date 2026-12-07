@@ -5003,5 +5003,40 @@
         "start_ms": 446001
       }
     ]
+  },
+  {
+    "guid": "daa34666-fc2b-40db-8188-6c4811b5c1b1",
+    "title": "7 de diciembre — Antena tres lidera las audiencias y Eduardo Casanova estrena Sidosa",
+    "description": "Antena tres se corona como la cadena líder del día y del mes mientras laSexta estrena en abierto el aclamado documental Sidosa. Además, la administración de Estados Unidos utilizó fondos de TikTok para su remodelación de Washington y Taylor Swift acapara miradas en un acto de Toy Story cinco.",
+    "pub_date": "2026-12-07T07:47:02.814063+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-07.mp3",
+    "file_size": 5862364,
+    "duration_seconds": 487,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 19447
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 167405
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 297802
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 381154
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 481190
+      }
+    ]
   }
 ]
