@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Mon, 07 Dec 2026 07:51:35 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:51:37 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>8 de diciembre — Javier Bardem y Guitarricadelafuente logran nominaciones a los Globos de Oro</title>
+      <description>Movistar Plus estrena la serie Matar a un oso protagonizada por Eduard Fernández. Además, Tidal eliminará millones de canciones generadas por inteligencia artificial y Mariah Carey volverá a actuar en el Super Bowl.</description>
+      <pubDate>Tue, 08 Dec 2026 07:47:30 +0000</pubDate>
+      <guid isPermaLink="false">46a5110e-c5a3-4f86-9ec4-6d03605d527c</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-08.mp3" length="5454446" type="audio/mpeg" />
+      <itunes:duration>00:07:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>7 de diciembre — Antena tres lidera las audiencias y Eduardo Casanova estrena Sidosa</title>
       <description>Antena tres se corona como la cadena líder del día y del mes mientras laSexta estrena en abierto el aclamado documental Sidosa. Además, la administración de Estados Unidos utilizó fondos de TikTok para su remodelación de Washington y Taylor Swift acapara miradas en un acto de Toy Story cinco.</description>

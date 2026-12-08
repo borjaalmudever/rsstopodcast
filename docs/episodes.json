@@ -5038,5 +5038,40 @@
         "start_ms": 481190
       }
     ]
+  },
+  {
+    "guid": "46a5110e-c5a3-4f86-9ec4-6d03605d527c",
+    "title": "8 de diciembre — Javier Bardem y Guitarricadelafuente logran nominaciones a los Globos de Oro",
+    "description": "Movistar Plus estrena la serie Matar a un oso protagonizada por Eduard Fernández. Además, Tidal eliminará millones de canciones generadas por inteligencia artificial y Mariah Carey volverá a actuar en el Super Bowl.",
+    "pub_date": "2026-12-08T07:47:30.963402+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-08.mp3",
+    "file_size": 5454446,
+    "duration_seconds": 453,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17932
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 109327
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 212210
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 321598
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 447239
+      }
+    ]
   }
 ]
