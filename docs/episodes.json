@@ -5073,5 +5073,40 @@
         "start_ms": 447239
       }
     ]
+  },
+  {
+    "guid": "ef51e7ad-d296-4c86-ad77-060600be8123",
+    "title": "9 de diciembre — La uno lidera las audiencias de televisión en España",
+    "description": "La uno se proclama líder del día de ayer superando por la mínima a Antena tres en un duelo muy reñido entre cadenas generalistas. Además, Microsoft advierte que la humanidad ha perdido el control colectivo sobre la inteligencia artificial creada. Por último, Nicolas Cage encabeza la secuela de El señor de la guerra titulada Lords of War.",
+    "pub_date": "2026-12-09T07:46:49.912220+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-09.mp3",
+    "file_size": 5506533,
+    "duration_seconds": 458,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17357
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 169195
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 279573
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 314951
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 451587
+      }
+    ]
   }
 ]
