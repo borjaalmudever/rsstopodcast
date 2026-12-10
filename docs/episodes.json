@@ -5108,5 +5108,40 @@
         "start_ms": 451587
       }
     ]
+  },
+  {
+    "guid": "e8ed2680-b673-4ad3-b3a1-464edf0aa8a6",
+    "title": "10 de diciembre — Antena Tres lidera las audiencias y Telecinco anuncia cambios",
+    "description": "Antena Tres se consolida como la cadena líder del día y del mes mientras Telecinco reorganiza su parrilla nocturna. En otras noticias, OpenAI introduce medidas en ChatGPT para prevenir la violencia y Denis Villeneuve cierra la trilogía de Dune con su tercera parte.",
+    "pub_date": "2026-12-10T07:47:26.742876+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-10.mp3",
+    "file_size": 5964970,
+    "duration_seconds": 496,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17879
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 198269
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 307225
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 398294
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 489746
+      }
+    ]
   }
 ]

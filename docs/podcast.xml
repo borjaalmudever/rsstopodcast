@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Wed, 09 Dec 2026 07:51:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 07:53:03 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>10 de diciembre — Antena Tres lidera las audiencias y Telecinco anuncia cambios</title>
+      <description>Antena Tres se consolida como la cadena líder del día y del mes mientras Telecinco reorganiza su parrilla nocturna. En otras noticias, OpenAI introduce medidas en ChatGPT para prevenir la violencia y Denis Villeneuve cierra la trilogía de Dune con su tercera parte.</description>
+      <pubDate>Thu, 10 Dec 2026 07:47:26 +0000</pubDate>
+      <guid isPermaLink="false">e8ed2680-b673-4ad3-b3a1-464edf0aa8a6</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-10.mp3" length="5964970" type="audio/mpeg" />
+      <itunes:duration>00:08:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>9 de diciembre — La uno lidera las audiencias de televisión en España</title>
       <description>La uno se proclama líder del día de ayer superando por la mínima a Antena tres en un duelo muy reñido entre cadenas generalistas. Además, Microsoft advierte que la humanidad ha perdido el control colectivo sobre la inteligencia artificial creada. Por último, Nicolas Cage encabeza la secuela de El señor de la guerra titulada Lords of War.</description>
