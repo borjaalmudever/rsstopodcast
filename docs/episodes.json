@@ -5143,5 +5143,40 @@
         "start_ms": 489746
       }
     ]
+  },
+  {
+    "guid": "6b16993c-8d9b-413b-b4ef-882b570339c4",
+    "title": "11 de diciembre — Antena Tres lidera las audiencias y GTA VI arrasa en los Game Awards",
+    "description": "Antena Tres se afianza como líder del día y del mes con un doce coma siete por ciento de cuota acumulada. Además, la tercera temporada de Fallout se estrenará en el verano de dos mil veintisiete. Por otro lado, Grand Theft Auto VI se ha convertido en el juego con más galardones en la historia de los premios Game Awards.",
+    "pub_date": "2026-12-11T07:47:04.308452+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-11.mp3",
+    "file_size": 5685704,
+    "duration_seconds": 473,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 21693
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 186009
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 288508
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 347904
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 466486
+      }
+    ]
   }
 ]
