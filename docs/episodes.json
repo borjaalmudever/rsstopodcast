@@ -5178,5 +5178,40 @@
         "start_ms": 466486
       }
     ]
+  },
+  {
+    "guid": "10090932-52ec-43d4-b8b6-c58b956db6c3",
+    "title": "12 de diciembre — Antena Tres lidera las audiencias y OpenAI lanza GPT-seis.tres Astra",
+    "description": "Antena Tres se corona como la cadena líder del día y del mes con doce coma seis por ciento de cuota de pantalla. Por su parte, OpenAI anuncia su nuevo modelo GPT-seis.tres Astra que procesa sonido y vídeo de forma nativa. Además, el grupo Supersubmarina anuncia su esperado regreso a los escenarios con un concierto único en Madrid.",
+    "pub_date": "2026-12-12T07:47:08.854853+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-12.mp3",
+    "file_size": 6099269,
+    "duration_seconds": 507,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17043
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 184633
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 300203
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 389575
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 500934
+      }
+    ]
   }
 ]
