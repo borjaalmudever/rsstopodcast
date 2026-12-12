@@ -14,9 +14,19 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 12 Dec 2026 07:51:40 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 11:05:15 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>12 de diciembre — EDICIÓN SUBSTACK</title>
+      <description>Descubre las mejores aplicaciones para organizar tus viajes y simplificar tu trabajo diario. Analizamos también cómo un fallo en TikTok nos hace reflexionar sobre el consumo tecnológico y el éxito de Rocky's Matcha.</description>
+      <pubDate>Sat, 12 Dec 2026 11:02:24 +0000</pubDate>
+      <guid isPermaLink="false">1bb367f6-8d3d-4c33-abbb-b01e0f4d951f</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-12.mp3" length="3404416" type="audio/mpeg" />
+      <itunes:duration>00:04:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg" />
+    </item>
     <item>
       <title>12 de diciembre — Antena Tres lidera las audiencias y OpenAI lanza GPT-seis.tres Astra</title>
       <description>Antena Tres se corona como la cadena líder del día y del mes con doce coma seis por ciento de cuota de pantalla. Por su parte, OpenAI anuncia su nuevo modelo GPT-seis.tres Astra que procesa sonido y vídeo de forma nativa. Además, el grupo Supersubmarina anuncia su esperado regreso a los escenarios con un concierto único en Madrid.</description>

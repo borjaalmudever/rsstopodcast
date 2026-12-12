@@ -5213,5 +5213,33 @@
         "start_ms": 500934
       }
     ]
+  },
+  {
+    "guid": "1bb367f6-8d3d-4c33-abbb-b01e0f4d951f",
+    "title": "12 de diciembre — EDICIÓN SUBSTACK",
+    "description": "Descubre las mejores aplicaciones para organizar tus viajes y simplificar tu trabajo diario. Analizamos también cómo un fallo en TikTok nos hace reflexionar sobre el consumo tecnológico y el éxito de Rocky's Matcha.",
+    "pub_date": "2026-12-12T11:02:24.132458+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-12.mp3",
+    "file_size": 3404416,
+    "duration_seconds": 283,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "HERRAMIENTAS ONLINE",
+        "start_ms": 12591
+      },
+      {
+        "title": "REFLEXIONES DIGITALES",
+        "start_ms": 104280
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 276594
+      }
+    ],
+    "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
   }
 ]
