@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 12 Dec 2026 11:05:15 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 07:50:32 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>13 de diciembre — El Sevilla supera una doble parada cardiaca tras sentirse indispuesto</title>
+      <description>El artista Miguel Angel Rodriguez, conocido como El Sevilla, ha tenido que superar recientemente una doble parada cardiaca tras acudir por su propio pie al hospital. En la television, Unicorn Content sorprendio con un cortometraje generado por inteligencia artificial protagonizado por rostros conocidos. Ademas, Gotye ha presentado una demanda millonaria contra Doechii por un sampleo en su exito Anxiety.</description>
+      <pubDate>Sun, 13 Dec 2026 07:47:04 +0000</pubDate>
+      <guid isPermaLink="false">2b2e8d50-a2cf-4c5b-8e07-f04a2a7bed6c</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-13.mp3" length="4244185" type="audio/mpeg" />
+      <itunes:duration>00:05:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>12 de diciembre — EDICIÓN SUBSTACK</title>
       <description>Descubre las mejores aplicaciones para organizar tus viajes y simplificar tu trabajo diario. Analizamos también cómo un fallo en TikTok nos hace reflexionar sobre el consumo tecnológico y el éxito de Rocky's Matcha.</description>

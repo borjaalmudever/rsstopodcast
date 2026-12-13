@@ -5241,5 +5241,40 @@
       }
     ],
     "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
+  },
+  {
+    "guid": "2b2e8d50-a2cf-4c5b-8e07-f04a2a7bed6c",
+    "title": "13 de diciembre — El Sevilla supera una doble parada cardiaca tras sentirse indispuesto",
+    "description": "El artista Miguel Angel Rodriguez, conocido como El Sevilla, ha tenido que superar recientemente una doble parada cardiaca tras acudir por su propio pie al hospital. En la television, Unicorn Content sorprendio con un cortometraje generado por inteligencia artificial protagonizado por rostros conocidos. Ademas, Gotye ha presentado una demanda millonaria contra Doechii por un sampleo en su exito Anxiety.",
+    "pub_date": "2026-12-13T07:47:04.578310+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-13.mp3",
+    "file_size": 4244185,
+    "duration_seconds": 353,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17357
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 154699
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 264688
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 314240
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 346501
+      }
+    ]
   }
 ]
