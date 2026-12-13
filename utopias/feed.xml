@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Utopías del descanso</title>
+    <link>https://www.cccb.org/es/colecciones/utopias-descanso</link>
+    <language>es</language>
+    <copyright>© 2026 Centre de Cultura Contemporània de Barcelona (CCCB)</copyright>
+    <pubDate>Tue, 20 Oct 2026 10:47:28 +0200</pubDate>
+    <lastBuildDate>Sun, 13 Dec 2026 16:35:00 +0100</lastBuildDate>
+    <atom:link href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <description>Un pódcast para imaginar otras formas de turismo. ¿Es posible organizar el descanso y el tiempo libre de otra forma? Utopías del descanso es un viaje sonoro por experiencias de turismo y ocio popular en América Latina y España, un pódcast de no ficción de cuatro episodios creado por la periodista Anna Pacheco y el investigador Ernest Cañada. En un contexto de profunda crisis ecosocial en el que una parte de la población no puede permitirse tan siquiera una semana de vacaciones al año, la serie indaga en preguntas fundamentales de nuestro tiempo: ¿quiénes son los destinatarios de las políticas turísticas? ¿Qué es una infraestructura turística accesible para la mayoría? ¿Existe otra forma de organizar el tiempo libre? Producido por el Centre de Cultura Contemporània de Barcelona (CCCB), con el apoyo de la Diputació de Barcelona y el Ajuntament de Barcelona y la colaboración de Alba Sud y la Agència Catalana de Cooperació al Desenvolupament.</description>
+
+    <itunes:title>Utopías del descanso</itunes:title>
+    <itunes:author>Anna Pacheco, Ernest Cañada y CCCB</itunes:author>
+    <itunes:subtitle>Un pódcast para imaginar otras formas de turismo</itunes:subtitle>
+    <itunes:summary>¿Es posible organizar el descanso y el tiempo libre de otra forma? Utopías del descanso es un viaje sonoro por experiencias de turismo y ocio popular en América Latina y España, un pódcast documental de cuatro episodios creado por la periodista Anna Pacheco y el investigador Ernest Cañada para el CCCB, con diseño sonoro y música original de Josefina Rozenwasser Marín.</itunes:summary>
+    <content:encoded><![CDATA[<p><strong>Un pódcast para imaginar otras formas de turismo</strong></p>
+<p>¿Es posible organizar el descanso y el tiempo libre de otra forma? <em>Utopías del descanso</em> es un viaje sonoro por experiencias de turismo y ocio popular en América Latina y España, un pódcast de no ficción de cuatro episodios creado por la periodista <strong>Anna Pacheco</strong> y el investigador <strong>Ernest Cañada</strong>.</p>
+<p>En un contexto de profunda crisis ecosocial en el que una parte de la población no puede permitirse tan siquiera una semana de vacaciones al año, la serie indaga en preguntas fundamentales de nuestro tiempo: ¿quiénes son los destinatarios de las políticas turísticas? ¿Qué es una infraestructura turística accesible para la mayoría? ¿Existe otra forma de organizar el tiempo libre?</p>
+<ul>
+<li><strong>Dirección, guion y voz:</strong> Anna Pacheco y Ernest Cañada</li>
+<li><strong>Investigación:</strong> Ernest Cañada</li>
+<li><strong>Diseño sonoro y música original:</strong> Josefina Rozenwasser Marín</li>
+<li><strong>Dirección del proyecto:</strong> Elisabet Goula</li>
+<li><strong>Producción y coordinación:</strong> Mireia Manjón</li>
+<li><strong>Documentación:</strong> Míriam Almazán</li>
+<li><strong>Grabación:</strong> Ainhoa García Caruana (UOCLabs)</li>
+<li><strong>Comunicación:</strong> CCCB</li>
+</ul>
+<p><em>Utopías del descanso</em> es un pódcast original del Centre de Cultura Contemporània de Barcelona (CCCB), con el apoyo de la Diputació de Barcelona y el Ajuntament de Barcelona y la colaboración de Alba Sud y de la Agència Catalana de Cooperació al Desenvolupament.</p>]]></content:encoded>
+
+    <itunes:type>serial</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:complete>yes</itunes:complete>
+    <itunes:keywords>turismo, descanso, tiempo libre, ocio popular, cooperativismo, producción propia, utopías del descanso, CCCB</itunes:keywords>
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="Documentary"/>
+    </itunes:category>
+    <itunes:category text="History"/>
+
+    <itunes:image href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/cover.jpg"/>
+    <image>
+      <url>https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/cover.jpg</url>
+      <title>Utopías del descanso</title>
+      <link>https://www.cccb.org/es/colecciones/utopias-descanso</link>
+    </image>
+
+    <podcast:locked>no</podcast:locked>
+    <podcast:person role="host" group="cast">Anna Pacheco</podcast:person>
+    <podcast:person role="host" group="cast">Ernest Cañada</podcast:person>
+    <podcast:person role="composer" group="audio">Josefina Rozenwasser Marín</podcast:person>
+    <podcast:person role="producer" group="production">Elisabet Goula</podcast:person>
+    <podcast:person role="producer" group="production">Mireia Manjón</podcast:person>
+
+    <item>
+      <title>#1 Perseguir la utopía</title>
+      <itunes:title>Perseguir la utopía</itunes:title>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>Anna Pacheco y Ernest Cañada</itunes:author>
+      <itunes:subtitle>Desde la ciudad de vacaciones abandonada de Perlora, en Asturias, exploramos cómo imaginar un descanso verdaderamente accesible y popular.</itunes:subtitle>
+      <link>https://www.cccb.org/es/w/videos/utopias-descanso-1-perseguir-la-utopia</link>
+      <guid isPermaLink="false">utopias-del-descanso-s01e01</guid>
+      <pubDate>Tue, 20 Oct 2026 10:46:59 +0200</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/01-perseguir-la-utopia.mp3" length="48238906" type="audio/mpeg"/>
+      <itunes:duration>1885</itunes:duration>
+      <itunes:image href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/01-perseguir-la-utopia.jpg"/>
+      <itunes:keywords>Perlora, Asturias, vacaciones obreras, turismo popular, descanso, CCCB</itunes:keywords>
+      <description>Desde la ciudad de vacaciones abandonada de Perlora, en Asturias, Anna Pacheco y Ernest Cañada se preguntan por la potencialidad de los espacios turísticos en desuso o abandonados. A partir de las ruinas, se plantean cómo podemos empezar a imaginar un descanso verdaderamente accesible y popular.
+
+Con la participación de Diego Díaz, Ícaro Obeso, Julio Antuña e Isaac Marrero Guillamón.
+Material de archivo cedido por la Filmoteca Española, 3Cat, Asturias Verde, Avoris Travel y Goita Audiovisuals.
+
+Dirección, guion y voz: Anna Pacheco y Ernest Cañada
+Investigación: Ernest Cañada
+Diseño sonoro y música original: Josefina Rozenwasser Marín
+Dirección del proyecto: Elisabet Goula
+Producción y coordinación: Mireia Manjón
+Documentación: Míriam Almazán
+Grabación: Ainhoa García Caruana (UOCLabs)</description>
+      <itunes:summary>Desde la ciudad de vacaciones abandonada de Perlora, en Asturias, Anna Pacheco y Ernest Cañada se preguntan por la potencialidad de los espacios turísticos en desuso o abandonados. A partir de las ruinas, se plantean cómo podemos empezar a imaginar un descanso verdaderamente accesible y popular. Con la participación de Diego Díaz, Ícaro Obeso, Julio Antuña e Isaac Marrero Guillamón.</itunes:summary>
+      <content:encoded><![CDATA[<p>Desde la ciudad de vacaciones abandonada de Perlora, en Asturias, Anna Pacheco y Ernest Cañada se preguntan por la potencialidad de los espacios turísticos en desuso o abandonados. A partir de las ruinas, se plantean cómo podemos empezar a imaginar un descanso verdaderamente accesible y popular.</p>
+<p><strong>Participan:</strong> Diego Díaz, Ícaro Obeso, Julio Antuña e Isaac Marrero Guillamón.</p>
+<p><strong>Material de archivo cedido por:</strong> Filmoteca Española, 3Cat, Asturias Verde, Avoris Travel y Goita Audiovisuals.</p>
+<p><strong>Créditos:</strong> Dirección, guion y voz: Anna Pacheco y Ernest Cañada · Investigación: Ernest Cañada · Diseño sonoro y música original: Josefina Rozenwasser Marín · Dirección del proyecto: Elisabet Goula · Producción y coordinación: Mireia Manjón · Documentación: Míriam Almazán · Grabación: Ainhoa García Caruana (UOCLabs) · Comunicación: CCCB.</p>]]></content:encoded>
+      <podcast:person role="host" group="cast">Anna Pacheco</podcast:person>
+      <podcast:person role="host" group="cast">Ernest Cañada</podcast:person>
+      <podcast:person role="guest" group="cast">Diego Díaz</podcast:person>
+      <podcast:person role="guest" group="cast">Ícaro Obeso</podcast:person>
+      <podcast:person role="guest" group="cast">Julio Antuña</podcast:person>
+      <podcast:person role="guest" group="cast">Isaac Marrero Guillamón</podcast:person>
+    </item>
+
+    <item>
+      <title>#2 El resort de los trabajadores</title>
+      <itunes:title>El resort de los trabajadores</itunes:title>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>Anna Pacheco y Ernest Cañada</itunes:author>
+      <itunes:subtitle>Viajamos a Bertioga, Brasil, para conocer un resort turístico orientado a los trabajadores del turismo, el comercio y los servicios.</itunes:subtitle>
+      <link>https://www.cccb.org/es/w/videos/utopias-descanso-2-el-resort-de-los-trabajadores</link>
+      <guid isPermaLink="false">utopias-del-descanso-s01e02</guid>
+      <pubDate>Tue, 20 Oct 2026 10:47:08 +0200</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/02-el-resort-de-los-trabajadores.mp3" length="42097726" type="audio/mpeg"/>
+      <itunes:duration>1652</itunes:duration>
+      <itunes:image href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/02-el-resort-de-los-trabajadores.jpg"/>
+      <itunes:keywords>Bertioga, Brasil, SESC, resort, trabajadores, turismo social, CCCB</itunes:keywords>
+      <description>En la primera parada del viaje llegamos a Bertioga, Brasil, para conocer un singular resort turístico orientado específicamente a los trabajadores del turismo, el comercio y los servicios. En este lugar han invertido completamente la idea que tenemos de lo que es un resort.
+
+Con la participación de Marcos Roberto Laurenti, Aldenice Gonçalves y Denise Baena Segura.
+Material de archivo cedido por Serviço Social do Comércio (SESC).
+Agradecimientos: Serviço Social do Comércio.
+
+Dirección, guion y voz: Anna Pacheco y Ernest Cañada
+Investigación: Ernest Cañada
+Diseño sonoro y música original: Josefina Rozenwasser Marín
+Dirección del proyecto: Elisabet Goula
+Producción y coordinación: Mireia Manjón
+Documentación: Míriam Almazán
+Grabación: Ainhoa García Caruana (UOCLabs)</description>
+      <itunes:summary>En la primera parada del viaje llegamos a Bertioga, Brasil, para conocer un singular resort turístico orientado específicamente a los trabajadores del turismo, el comercio y los servicios. En este lugar han invertido completamente la idea que tenemos de lo que es un resort. Con la participación de Marcos Roberto Laurenti, Aldenice Gonçalves y Denise Baena Segura.</itunes:summary>
+      <content:encoded><![CDATA[<p>En la primera parada del viaje llegamos a Bertioga, Brasil, para conocer un singular resort turístico orientado específicamente a los trabajadores del turismo, el comercio y los servicios. En este lugar han invertido completamente la idea que tenemos de lo que es un resort.</p>
+<p><strong>Participan:</strong> Marcos Roberto Laurenti, Aldenice Gonçalves y Denise Baena Segura.</p>
+<p><strong>Material de archivo y agradecimientos:</strong> Serviço Social do Comércio (SESC).</p>
+<p><strong>Créditos:</strong> Dirección, guion y voz: Anna Pacheco y Ernest Cañada · Investigación: Ernest Cañada · Diseño sonoro y música original: Josefina Rozenwasser Marín · Dirección del proyecto: Elisabet Goula · Producción y coordinación: Mireia Manjón · Documentación: Míriam Almazán · Grabación: Ainhoa García Caruana (UOCLabs) · Comunicación: CCCB.</p>]]></content:encoded>
+      <podcast:person role="host" group="cast">Anna Pacheco</podcast:person>
+      <podcast:person role="host" group="cast">Ernest Cañada</podcast:person>
+      <podcast:person role="guest" group="cast">Marcos Roberto Laurenti</podcast:person>
+      <podcast:person role="guest" group="cast">Aldenice Gonçalves</podcast:person>
+      <podcast:person role="guest" group="cast">Denise Baena Segura</podcast:person>
+    </item>
+
+    <item>
+      <title>#3 ¿Para qué sirve un hotel?</title>
+      <itunes:title>¿Para qué sirve un hotel?</itunes:title>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>Anna Pacheco y Ernest Cañada</itunes:author>
+      <itunes:subtitle>Del legado de los hoteles colectivizados durante la República española al fenómeno masivo de los hoteles sindicales argentinos.</itunes:subtitle>
+      <link>https://www.cccb.org/es/w/videos/utopias-descanso-3-para-que-sirve-un-hotel</link>
+      <guid isPermaLink="false">utopias-del-descanso-s01e03</guid>
+      <pubDate>Tue, 20 Oct 2026 10:47:18 +0200</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/03-para-que-sirve-un-hotel.mp3" length="42544480" type="audio/mpeg"/>
+      <itunes:duration>1824</itunes:duration>
+      <itunes:image href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/03-para-que-sirve-un-hotel.jpg"/>
+      <itunes:keywords>hoteles sindicales, Argentina, Segunda República, turismo sindical, Bauen, CCCB</itunes:keywords>
+      <description>¿Podemos darle la vuelta al significado tradicional de hotel de lujo? Anna Pacheco y Ernest Cañada exploran el legado de los hoteles colectivizados durante la República para terminar con el estimulante y masivo fenómeno de los hoteles sindicales argentinos.
+
+Con la participación de Juan Pablo Calero, Lucas Carrazana, Pablo Merzi, Paola Barrita y Beto Pianelli.
+Material de archivo cedido por el Archivo General de la Nación Argentina, el Grupo Alavío, el Archivo RTVE y el Archivo CNT.
+Agradecimientos: Rueda de Turismo Sindical.
+
+Dirección, guion y voz: Anna Pacheco y Ernest Cañada
+Investigación: Ernest Cañada
+Diseño sonoro y música original: Josefina Rozenwasser Marín
+Dirección del proyecto: Elisabet Goula
+Producción y coordinación: Mireia Manjón
+Documentación: Míriam Almazán
+Grabación: Ainhoa García Caruana (UOCLabs)</description>
+      <itunes:summary>¿Podemos darle la vuelta al significado tradicional de hotel de lujo? Anna Pacheco y Ernest Cañada exploran el legado de los hoteles colectivizados durante la República para terminar con el estimulante y masivo fenómeno de los hoteles sindicales argentinos. Con la participación de Juan Pablo Calero, Lucas Carrazana, Pablo Merzi, Paola Barrita y Beto Pianelli.</itunes:summary>
+      <content:encoded><![CDATA[<p>¿Podemos darle la vuelta al significado tradicional de hotel de lujo? Anna Pacheco y Ernest Cañada exploran el legado de los hoteles colectivizados durante la República para terminar con el estimulante y masivo fenómeno de los hoteles sindicales argentinos.</p>
+<p><strong>Participan:</strong> Juan Pablo Calero, Lucas Carrazana, Pablo Merzi, Paola Barrita y Beto Pianelli.</p>
+<p><strong>Material de archivo cedido por:</strong> Archivo General de la Nación Argentina, Grupo Alavío, Archivo RTVE y Archivo CNT.</p>
+<p><strong>Agradecimientos:</strong> Rueda de Turismo Sindical.</p>
+<p><strong>Créditos:</strong> Dirección, guion y voz: Anna Pacheco y Ernest Cañada · Investigación: Ernest Cañada · Diseño sonoro y música original: Josefina Rozenwasser Marín · Dirección del proyecto: Elisabet Goula · Producción y coordinación: Mireia Manjón · Documentación: Míriam Almazán · Grabación: Ainhoa García Caruana (UOCLabs) · Comunicación: CCCB.</p>]]></content:encoded>
+      <podcast:person role="host" group="cast">Anna Pacheco</podcast:person>
+      <podcast:person role="host" group="cast">Ernest Cañada</podcast:person>
+      <podcast:person role="guest" group="cast">Juan Pablo Calero</podcast:person>
+      <podcast:person role="guest" group="cast">Lucas Carrazana</podcast:person>
+      <podcast:person role="guest" group="cast">Pablo Merzi</podcast:person>
+      <podcast:person role="guest" group="cast">Paola Barrita</podcast:person>
+      <podcast:person role="guest" group="cast">Beto Pianelli</podcast:person>
+    </item>
+
+    <item>
+      <title>#4 De camping</title>
+      <itunes:title>De camping</itunes:title>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>Anna Pacheco y Ernest Cañada</itunes:author>
+      <itunes:subtitle>Final de trayecto en Uruguay para observar cómo el movimiento cooperativo está reimaginando el tiempo libre a través del camping.</itunes:subtitle>
+      <link>https://www.cccb.org/es/w/videos/utopias-descanso-4-de-camping</link>
+      <guid isPermaLink="false">utopias-del-descanso-s01e04</guid>
+      <pubDate>Tue, 20 Oct 2026 10:47:28 +0200</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/04-de-camping.mp3" length="38231339" type="audio/mpeg"/>
+      <itunes:duration>1580</itunes:duration>
+      <itunes:image href="https://raw.githubusercontent.com/borjaalmudever/rsstopodcast/main/utopias/04-de-camping.jpg"/>
+      <itunes:keywords>Uruguay, camping, cooperativismo, FUCVAM, turismo popular, CCCB</itunes:keywords>
+      <description>Final de trayecto en Uruguay para observar cómo el movimiento cooperativo de este país está reimaginando el tiempo libre. ¿Puede un camping convertirse en el primer y último bastión del turismo popular?
+
+Con la participación de Luis López Carrasco, Enrique Cal, Sofía Díaz y David Guàrdia.
+Material de archivo cedido por José Pérez y la Federación Uruguaya de Cooperativas de Vivienda por Ayuda Mutua (FUCVAM).
+Agradecimientos: FUCVAM.
+
+Dirección, guion y voz: Anna Pacheco y Ernest Cañada
+Investigación: Ernest Cañada
+Diseño sonoro y música original: Josefina Rozenwasser Marín
+Dirección del proyecto: Elisabet Goula
+Producción y coordinación: Mireia Manjón
+Documentación: Míriam Almazán
+Grabación: Ainhoa García Caruana (UOCLabs)</description>
+      <itunes:summary>Final de trayecto en Uruguay para observar cómo el movimiento cooperativo de este país está reimaginando el tiempo libre. ¿Puede un camping convertirse en el primer y último bastión del turismo popular? Con la participación de Luis López Carrasco, Enrique Cal, Sofía Díaz y David Guàrdia.</itunes:summary>
+      <content:encoded><![CDATA[<p>Final de trayecto en Uruguay para observar cómo el movimiento cooperativo de este país está reimaginando el tiempo libre. ¿Puede un camping convertirse en el primer y último bastión del turismo popular?</p>
+<p><strong>Participan:</strong> Luis López Carrasco, Enrique Cal, Sofía Díaz y David Guàrdia.</p>
+<p><strong>Material de archivo cedido por:</strong> José Pérez y la Federación Uruguaya de Cooperativas de Vivienda por Ayuda Mutua (FUCVAM).</p>
+<p><strong>Agradecimientos:</strong> FUCVAM.</p>
+<p><strong>Créditos:</strong> Dirección, guion y voz: Anna Pacheco y Ernest Cañada · Investigación: Ernest Cañada · Diseño sonoro y música original: Josefina Rozenwasser Marín · Dirección del proyecto: Elisabet Goula · Producción y coordinación: Mireia Manjón · Documentación: Míriam Almazán · Grabación: Ainhoa García Caruana (UOCLabs) · Comunicación: CCCB.</p>]]></content:encoded>
+      <podcast:person role="host" group="cast">Anna Pacheco</podcast:person>
+      <podcast:person role="host" group="cast">Ernest Cañada</podcast:person>
+      <podcast:person role="guest" group="cast">Luis López Carrasco</podcast:person>
+      <podcast:person role="guest" group="cast">Enrique Cal</podcast:person>
+      <podcast:person role="guest" group="cast">Sofía Díaz</podcast:person>
+      <podcast:person role="guest" group="cast">David Guàrdia</podcast:person>
+    </item>
+  </channel>
+</rss>
