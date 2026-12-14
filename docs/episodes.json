@@ -5276,5 +5276,40 @@
         "start_ms": 346501
       }
     ]
+  },
+  {
+    "guid": "16466bef-0f15-4590-9aff-c350bba10356",
+    "title": "14 de diciembre — La uno lidera la jornada y muere Lee Majors",
+    "description": "La uno se corona como la cadena líder del día mientras Antena tres lidera el mes. En el ámbito internacional, se confirma el fallecimiento a los ochenta y siete años del actor Lee Majors. Además, Instagram, WhatsApp y Facebook sufren una importante interrupción que afecta a miles de usuarios.",
+    "pub_date": "2026-12-14T07:46:59.047882+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-14.mp3",
+    "file_size": 5509985,
+    "duration_seconds": 458,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 20048
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 151923
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 303050
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 404944
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 451866
+      }
+    ]
   }
 ]

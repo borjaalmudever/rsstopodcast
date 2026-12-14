@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sun, 13 Dec 2026 07:50:32 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:51:07 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>14 de diciembre — La uno lidera la jornada y muere Lee Majors</title>
+      <description>La uno se corona como la cadena líder del día mientras Antena tres lidera el mes. En el ámbito internacional, se confirma el fallecimiento a los ochenta y siete años del actor Lee Majors. Además, Instagram, WhatsApp y Facebook sufren una importante interrupción que afecta a miles de usuarios.</description>
+      <pubDate>Mon, 14 Dec 2026 07:46:59 +0000</pubDate>
+      <guid isPermaLink="false">16466bef-0f15-4590-9aff-c350bba10356</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-14.mp3" length="5509985" type="audio/mpeg" />
+      <itunes:duration>00:07:38</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>13 de diciembre — El Sevilla supera una doble parada cardiaca tras sentirse indispuesto</title>
       <description>El artista Miguel Angel Rodriguez, conocido como El Sevilla, ha tenido que superar recientemente una doble parada cardiaca tras acudir por su propio pie al hospital. En la television, Unicorn Content sorprendio con un cortometraje generado por inteligencia artificial protagonizado por rostros conocidos. Ademas, Gotye ha presentado una demanda millonaria contra Doechii por un sampleo en su exito Anxiety.</description>
