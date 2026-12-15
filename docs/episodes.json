@@ -5311,5 +5311,40 @@
         "start_ms": 451866
       }
     ]
+  },
+  {
+    "guid": "624ab3bd-38d6-47ac-a33f-ea62f5fb085f",
+    "title": "15 de diciembre — Antena Tres lidera y llegan nominaciones de Premios Iris",
+    "description": "Antena Tres lidera las audiencias del día y el acumulado mensual, destacando con sus informativos y entretenimiento. Por otro lado, la Academia de Televisión ha anunciado las nominaciones a los Premios Iris con Anatomía de un instante y La isla de las tentaciones a la cabeza. Además, Apple lanza la actualización iOS veintisiete punto tres con una aplicación de salud rediseñada y mejoras en Siri.",
+    "pub_date": "2026-12-15T07:46:52.767946+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-15.mp3",
+    "file_size": 6417132,
+    "duration_seconds": 534,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17174
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 152162
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 294644
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 399664
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 527384
+      }
+    ]
   }
 ]

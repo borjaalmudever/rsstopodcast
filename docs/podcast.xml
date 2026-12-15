@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Mon, 14 Dec 2026 07:51:07 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:49:47 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>15 de diciembre — Antena Tres lidera y llegan nominaciones de Premios Iris</title>
+      <description>Antena Tres lidera las audiencias del día y el acumulado mensual, destacando con sus informativos y entretenimiento. Por otro lado, la Academia de Televisión ha anunciado las nominaciones a los Premios Iris con Anatomía de un instante y La isla de las tentaciones a la cabeza. Además, Apple lanza la actualización iOS veintisiete punto tres con una aplicación de salud rediseñada y mejoras en Siri.</description>
+      <pubDate>Tue, 15 Dec 2026 07:46:52 +0000</pubDate>
+      <guid isPermaLink="false">624ab3bd-38d6-47ac-a33f-ea62f5fb085f</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-15.mp3" length="6417132" type="audio/mpeg" />
+      <itunes:duration>00:08:54</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>14 de diciembre — La uno lidera la jornada y muere Lee Majors</title>
       <description>La uno se corona como la cadena líder del día mientras Antena tres lidera el mes. En el ámbito internacional, se confirma el fallecimiento a los ochenta y siete años del actor Lee Majors. Además, Instagram, WhatsApp y Facebook sufren una importante interrupción que afecta a miles de usuarios.</description>
