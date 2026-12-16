@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Tue, 15 Dec 2026 07:49:47 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 07:49:48 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>16 de diciembre — Antena Tres lidera las audiencias y José Luis Moreno se enfrenta a la cárcel</title>
+      <description>Antena Tres se corona como la cadena líder del mes mientras la Fiscalía pide cincuenta y seis años de cárcel para el productor José Luis Moreno. Además, OpenAI presenta Skydive y La bola negra encabeza las nominaciones a los Premios Goya.</description>
+      <pubDate>Wed, 16 Dec 2026 07:46:58 +0000</pubDate>
+      <guid isPermaLink="false">354a1725-f559-4ae6-ac26-b54b990f28a3</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-16.mp3" length="6125000" type="audio/mpeg" />
+      <itunes:duration>00:08:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>15 de diciembre — Antena Tres lidera y llegan nominaciones de Premios Iris</title>
       <description>Antena Tres lidera las audiencias del día y el acumulado mensual, destacando con sus informativos y entretenimiento. Por otro lado, la Academia de Televisión ha anunciado las nominaciones a los Premios Iris con Anatomía de un instante y La isla de las tentaciones a la cabeza. Además, Apple lanza la actualización iOS veintisiete punto tres con una aplicación de salud rediseñada y mejoras en Siri.</description>

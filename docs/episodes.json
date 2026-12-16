@@ -5346,5 +5346,40 @@
         "start_ms": 527384
       }
     ]
+  },
+  {
+    "guid": "354a1725-f559-4ae6-ac26-b54b990f28a3",
+    "title": "16 de diciembre — Antena Tres lidera las audiencias y José Luis Moreno se enfrenta a la cárcel",
+    "description": "Antena Tres se corona como la cadena líder del mes mientras la Fiscalía pide cincuenta y seis años de cárcel para el productor José Luis Moreno. Además, OpenAI presenta Skydive y La bola negra encabeza las nominaciones a los Premios Goya.",
+    "pub_date": "2026-12-16T07:46:58.235526+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-16.mp3",
+    "file_size": 6125000,
+    "duration_seconds": 509,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18768
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 194078
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 296743
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 390654
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 503059
+      }
+    ]
   }
 ]
