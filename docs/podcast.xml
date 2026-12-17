@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Wed, 16 Dec 2026 07:49:48 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:48:37 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>17 de diciembre — Antena Tres lidera las audiencias y Clint Eastwood se retira</title>
+      <description>Antena Tres encabeza las audiencias diarias y mensuales superando a La Uno y Telecinco. Por otro lado, se confirma que Clint Eastwood ha cerrado su carrera como director a los noventa y seis años con el drama judicial Juror Number dos. Además, la novela de Sonsoles Ónega titulada Llevará tu nombre tendrá su propia adaptación televisiva.</description>
+      <pubDate>Thu, 17 Dec 2026 07:46:12 +0000</pubDate>
+      <guid isPermaLink="false">56969eb9-9533-4ca5-8ab0-8aa75895d352</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-17.mp3" length="5616985" type="audio/mpeg" />
+      <itunes:duration>00:07:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>16 de diciembre — Antena Tres lidera las audiencias y José Luis Moreno se enfrenta a la cárcel</title>
       <description>Antena Tres se corona como la cadena líder del mes mientras la Fiscalía pide cincuenta y seis años de cárcel para el productor José Luis Moreno. Además, OpenAI presenta Skydive y La bola negra encabeza las nominaciones a los Premios Goya.</description>

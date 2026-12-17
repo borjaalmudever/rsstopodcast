@@ -5381,5 +5381,40 @@
         "start_ms": 503059
       }
     ]
+  },
+  {
+    "guid": "56969eb9-9533-4ca5-8ab0-8aa75895d352",
+    "title": "17 de diciembre — Antena Tres lidera las audiencias y Clint Eastwood se retira",
+    "description": "Antena Tres encabeza las audiencias diarias y mensuales superando a La Uno y Telecinco. Por otro lado, se confirma que Clint Eastwood ha cerrado su carrera como director a los noventa y seis años con el drama judicial Juror Number dos. Además, la novela de Sonsoles Ónega titulada Llevará tu nombre tendrá su propia adaptación televisiva.",
+    "pub_date": "2026-12-17T07:46:12.662139+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-17.mp3",
+    "file_size": 5616985,
+    "duration_seconds": 467,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18715
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 179639
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 275573
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 361659
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 460771
+      }
+    ]
   }
 ]
