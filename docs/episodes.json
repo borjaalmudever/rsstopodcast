@@ -5416,5 +5416,40 @@
         "start_ms": 460771
       }
     ]
+  },
+  {
+    "guid": "d00e0256-7afd-443b-8ed3-25a129d1d28f",
+    "title": "18 de diciembre — Antena Tres lidera audiencias y llega la serie de Harry Potter",
+    "description": "Antena Tres encabeza las audiencias de la jornada y del mes con el respaldo de sus informativos y su franja estelar. Mientras tanto, HBO se prepara para estrenar la nueva serie de Harry Potter y la revista Science elige a la inteligencia artificial como el avance científico del año.",
+    "pub_date": "2026-12-18T07:46:28.708606+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-18.mp3",
+    "file_size": 6462944,
+    "duration_seconds": 537,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 20152
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 168821
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 290141
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 424371
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 531195
+      }
+    ]
   }
 ]

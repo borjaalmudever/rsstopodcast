@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Thu, 17 Dec 2026 07:48:37 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 07:48:43 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>18 de diciembre — Antena Tres lidera audiencias y llega la serie de Harry Potter</title>
+      <description>Antena Tres encabeza las audiencias de la jornada y del mes con el respaldo de sus informativos y su franja estelar. Mientras tanto, HBO se prepara para estrenar la nueva serie de Harry Potter y la revista Science elige a la inteligencia artificial como el avance científico del año.</description>
+      <pubDate>Fri, 18 Dec 2026 07:46:28 +0000</pubDate>
+      <guid isPermaLink="false">d00e0256-7afd-443b-8ed3-25a129d1d28f</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-18.mp3" length="6462944" type="audio/mpeg" />
+      <itunes:duration>00:08:57</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>17 de diciembre — Antena Tres lidera las audiencias y Clint Eastwood se retira</title>
       <description>Antena Tres encabeza las audiencias diarias y mensuales superando a La Uno y Telecinco. Por otro lado, se confirma que Clint Eastwood ha cerrado su carrera como director a los noventa y seis años con el drama judicial Juror Number dos. Además, la novela de Sonsoles Ónega titulada Llevará tu nombre tendrá su propia adaptación televisiva.</description>
