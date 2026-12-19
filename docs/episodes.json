@@ -5451,5 +5451,40 @@
         "start_ms": 531195
       }
     ]
+  },
+  {
+    "guid": "53b44821-372e-4585-8c0a-35bcd12bdb35",
+    "title": "19 de diciembre — Antena Tres lidera audiencias y Mediaset condenada a indemnizar",
+    "description": "Antena Tres arrasa en las audiencias de televisión mientras el Tribunal Supremo condena a Mediaset a pagar a Cayetano Rivera. Además, OpenAI lanza un nuevo modelo de voz y Juan Antonio Bayona dirigir la adaptación de Ataque a los titanes.",
+    "pub_date": "2026-12-19T07:46:21.992810+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-19.mp3",
+    "file_size": 6143512,
+    "duration_seconds": 511,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17592
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 161386
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 305408
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 390948
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 504608
+      }
+    ]
   }
 ]

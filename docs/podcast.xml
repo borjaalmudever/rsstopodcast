@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Fri, 18 Dec 2026 07:48:43 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:48:49 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>19 de diciembre — Antena Tres lidera audiencias y Mediaset condenada a indemnizar</title>
+      <description>Antena Tres arrasa en las audiencias de televisión mientras el Tribunal Supremo condena a Mediaset a pagar a Cayetano Rivera. Además, OpenAI lanza un nuevo modelo de voz y Juan Antonio Bayona dirigir la adaptación de Ataque a los titanes.</description>
+      <pubDate>Sat, 19 Dec 2026 07:46:21 +0000</pubDate>
+      <guid isPermaLink="false">53b44821-372e-4585-8c0a-35bcd12bdb35</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-19.mp3" length="6143512" type="audio/mpeg" />
+      <itunes:duration>00:08:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>18 de diciembre — Antena Tres lidera audiencias y llega la serie de Harry Potter</title>
       <description>Antena Tres encabeza las audiencias de la jornada y del mes con el respaldo de sus informativos y su franja estelar. Mientras tanto, HBO se prepara para estrenar la nueva serie de Harry Potter y la revista Science elige a la inteligencia artificial como el avance científico del año.</description>
