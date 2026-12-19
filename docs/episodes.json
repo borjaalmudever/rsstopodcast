@@ -5486,5 +5486,33 @@
         "start_ms": 504608
       }
     ]
+  },
+  {
+    "guid": "be5ccc3b-f587-43a2-933d-1dc1c12953a5",
+    "title": "19 de diciembre — EDICIÓN SUBSTACK",
+    "description": "Descubre las herramientas online favoritas del año y las reflexiones sobre inteligencia artificial en empresas. Repasamos la creación viral de una marca de pepinillos y cómo responder sobre género a los más pequeños.",
+    "pub_date": "2026-12-19T11:01:58.544744+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-19.mp3",
+    "file_size": 4009704,
+    "duration_seconds": 333,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "HERRAMIENTAS ONLINE",
+        "start_ms": 13688
+      },
+      {
+        "title": "REFLEXIONES DIGITALES",
+        "start_ms": 61440
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 326963
+      }
+    ],
+    "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
   }
 ]
