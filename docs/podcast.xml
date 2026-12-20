@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 19 Dec 2026 11:03:22 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:48:34 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>20 de diciembre — Pepa Bueno lidera la televisión y Apple estrena longevidad</title>
+      <description>Pepa Bueno encabeza la clasificación de rostros televisivos con mayor impacto y Apple lanza iOS veintisiete punto tres con una pestaña de longevidad en salud. Además, el cantante Carlos Martínez gana la decimotercera edición de La Voz y Timothée Chalamet pide frenos a la inteligencia artificial en Saturday Night Live.</description>
+      <pubDate>Sun, 20 Dec 2026 07:46:21 +0000</pubDate>
+      <guid isPermaLink="false">f0a21176-49fe-4f0e-99c1-2f02224eded1</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-20.mp3" length="4785146" type="audio/mpeg" />
+      <itunes:duration>00:06:38</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>19 de diciembre — EDICIÓN SUBSTACK</title>
       <description>Descubre las herramientas online favoritas del año y las reflexiones sobre inteligencia artificial en empresas. Repasamos la creación viral de una marca de pepinillos y cómo responder sobre género a los más pequeños.</description>
