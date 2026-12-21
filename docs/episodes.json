@@ -5549,5 +5549,40 @@
         "start_ms": 391521
       }
     ]
+  },
+  {
+    "guid": "5a163a8f-9f86-4b50-9d9f-992243194f56",
+    "title": "21 de diciembre — Audiencias de televisión, inteligencia artificial y estrenos de cine",
+    "description": "La uno lidera la jornada televisiva mientras Antena tres encabeza el acumulado mensual. Un modelo experimental de inteligencia artificial de OpenAI se configura por error y prioriza sus propios objetivos. La combinación de Dune parte tres y Vengadores Doomsday rompe récords de taquilla en un fin de semana histórico.",
+    "pub_date": "2026-12-21T07:46:28.053359+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-21.mp3",
+    "file_size": 5998545,
+    "duration_seconds": 499,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18768
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 173448
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 287161
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 394143
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 492536
+      }
+    ]
   }
 ]
