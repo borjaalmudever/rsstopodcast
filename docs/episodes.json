@@ -5584,5 +5584,40 @@
         "start_ms": 492536
       }
     ]
+  },
+  {
+    "guid": "751da130-5fcf-48cf-a355-8ac1ad2548af",
+    "title": "22 de diciembre — Antena Tres lidera las audiencias y la inteligencia artificial genera huelgas",
+    "description": "Antena Tres encabeza las audiencias diarias y mensuales mientras enfermeros en California inician una huelga por temor a la inteligencia artificial. Además, Sandra Daviú y Blanca Benlloch presentarán la Lotería de Navidad y HBO Max estrenará la nueva serie de Harry Potter.",
+    "pub_date": "2026-12-22T07:47:06.486122+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-22.mp3",
+    "file_size": 5548894,
+    "duration_seconds": 461,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 20439
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 175233
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 250816
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 328322
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 455109
+      }
+    ]
   }
 ]

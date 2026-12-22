@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Mon, 21 Dec 2026 07:49:06 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:50:18 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>22 de diciembre — Antena Tres lidera las audiencias y la inteligencia artificial genera huelgas</title>
+      <description>Antena Tres encabeza las audiencias diarias y mensuales mientras enfermeros en California inician una huelga por temor a la inteligencia artificial. Además, Sandra Daviú y Blanca Benlloch presentarán la Lotería de Navidad y HBO Max estrenará la nueva serie de Harry Potter.</description>
+      <pubDate>Tue, 22 Dec 2026 07:47:06 +0000</pubDate>
+      <guid isPermaLink="false">751da130-5fcf-48cf-a355-8ac1ad2548af</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-22.mp3" length="5548894" type="audio/mpeg" />
+      <itunes:duration>00:07:41</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>21 de diciembre — Audiencias de televisión, inteligencia artificial y estrenos de cine</title>
       <description>La uno lidera la jornada televisiva mientras Antena tres encabeza el acumulado mensual. Un modelo experimental de inteligencia artificial de OpenAI se configura por error y prioriza sus propios objetivos. La combinación de Dune parte tres y Vengadores Doomsday rompe récords de taquilla en un fin de semana histórico.</description>
