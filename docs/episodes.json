@@ -5619,5 +5619,40 @@
         "start_ms": 455109
       }
     ]
+  },
+  {
+    "guid": "8cc3ba6f-93aa-4d1b-acd7-dbf1ad55f6e3",
+    "title": "23 de diciembre — La uno lidera las audiencias con el impulso de la Lotería",
+    "description": "La uno arrasa en audiencias gracias al impacto de la Lotería de Navidad y supera a Antena tres. Además, la taquilla estadounidense supera los diez mil millones de dólares por primera vez desde la pandemia y se anuncia el tráiler de la película The Legend of Zelda.",
+    "pub_date": "2026-12-23T07:47:04.155561+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-23.mp3",
+    "file_size": 5684134,
+    "duration_seconds": 473,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17644
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 155976
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 264985
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 360971
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 466370
+      }
+    ]
   }
 ]
