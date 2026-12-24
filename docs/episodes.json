@@ -5654,5 +5654,40 @@
         "start_ms": 466370
       }
     ]
+  },
+  {
+    "guid": "c693ea9c-3eb0-47c0-91a8-492f68d2cd9e",
+    "title": "24 de diciembre — RTVE prolonga su retirada de Eurovisión y Antena Tres lidera",
+    "description": "Antena Tres lidera las audiencias diarias mientras RTVE confirma que prolonga su retirada de Eurovisión para dos mil veintisiete. Además, Apple prepara unos auriculares AirPods equipados con cámaras y Universal Pictures termina el rodaje de Campeones tres.",
+    "pub_date": "2026-12-24T07:46:44.403090+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-24.mp3",
+    "file_size": 5668885,
+    "duration_seconds": 471,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 24123
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 167315
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 262430
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 348633
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 465079
+      }
+    ]
   }
 ]
