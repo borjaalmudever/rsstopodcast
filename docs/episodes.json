@@ -5689,5 +5689,40 @@
         "start_ms": 465079
       }
     ]
+  },
+  {
+    "guid": "d4774d96-bf52-4eca-b58d-dd69276d2e01",
+    "title": "25 de diciembre — RTVE cierra el año con beneficio y nuevo récord de ingresos",
+    "description": "RTVE cierra dos mil veintiséis con un resultado positivo de un millón de euros y récord histórico de ingresos comerciales. Además, los tribunales de los Países Bajos ordenan a Meta detener la venta de sus gafas inteligentes por vulnerar la privacidad. Por otro lado, se estrenan en los cines españoles películas como la tercera entrega de Jumanji.",
+    "pub_date": "2026-12-25T07:46:55.666405+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-25.mp3",
+    "file_size": 5174678,
+    "duration_seconds": 430,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 20283
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 139026
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 254000
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 332870
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 423935
+      }
+    ]
   }
 ]
