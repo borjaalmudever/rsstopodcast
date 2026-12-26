@@ -5724,5 +5724,40 @@
         "start_ms": 423935
       }
     ]
+  },
+  {
+    "guid": "27aaf0cb-064b-4816-b86a-41acbcbe2a92",
+    "title": "26 de diciembre — Estrenan la nueva serie de Harry Potter en Navidad",
+    "description": "HBO Max estrena la esperada serie basada en el universo de Harry Potter generando división de opiniones entre la crítica. Además, la quinta temporada de Los Bridgerton se centrará en Francesca y llegará en mayo de dos mil veintisiete. Por otro lado, Apple ofrece almacenamiento temporal gratuito en iCloud para los nuevos dispositivos navideños.",
+    "pub_date": "2026-12-26T07:46:39.094042+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-26.mp3",
+    "file_size": 5337530,
+    "duration_seconds": 444,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 23574
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 160423
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 277144
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 346929
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 437505
+      }
+    ]
   }
 ]
