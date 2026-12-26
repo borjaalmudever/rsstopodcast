@@ -14,9 +14,19 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 26 Dec 2026 07:48:45 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:02:52 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>26 de diciembre — EDICIÓN SUBSTACK</title>
+      <description>Repasamos una completa selección de aplicaciones y dispositivos para el día a día. Además, analizamos una carta personal sobre el exceso de narraciones en redes sociales y descubrimos por qué no siempre se debe integrar la inteligencia artificial en las empresas.</description>
+      <pubDate>Sat, 26 Dec 2026 11:02:00 +0000</pubDate>
+      <guid isPermaLink="false">4eb03588-3d15-4346-b821-cadcd89995b1</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_substack_2026-12-26.mp3" length="2539443" type="audio/mpeg" />
+      <itunes:duration>00:03:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg" />
+    </item>
     <item>
       <title>26 de diciembre — Estrenan la nueva serie de Harry Potter en Navidad</title>
       <description>HBO Max estrena la esperada serie basada en el universo de Harry Potter generando división de opiniones entre la crítica. Además, la quinta temporada de Los Bridgerton se centrará en Francesca y llegará en mayo de dos mil veintisiete. Por otro lado, Apple ofrece almacenamiento temporal gratuito en iCloud para los nuevos dispositivos navideños.</description>
