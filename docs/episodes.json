@@ -5787,5 +5787,40 @@
       }
     ],
     "image_url": "https://borjaalmudever.github.io/rsstopodcast/substack_cover.jpg"
+  },
+  {
+    "guid": "929b040a-6413-4435-bf7e-978722d46d37",
+    "title": "27 de diciembre — El mensaje del rey Felipe marca mínimo de espectadores",
+    "description": "El mensaje navideño del rey Felipe VI registra un mínimo histórico de espectadores, aunque logra su mejor cuota de pantalla desde dos mil veinte. En televisión, La Uno lidera Nochebuena gracias a Telepasión y especiales musicales. Por su parte, la académica Kate Crawford muestra su preocupación por el impacto social de la inteligencia artificial.",
+    "pub_date": "2026-12-27T07:46:43.386195+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-27.mp3",
+    "file_size": 3736297,
+    "duration_seconds": 310,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 19447
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 117792
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 228278
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 270501
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 304188
+      }
+    ]
   }
 ]

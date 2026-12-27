@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 26 Dec 2026 11:02:52 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 07:48:27 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>27 de diciembre — El mensaje del rey Felipe marca mínimo de espectadores</title>
+      <description>El mensaje navideño del rey Felipe VI registra un mínimo histórico de espectadores, aunque logra su mejor cuota de pantalla desde dos mil veinte. En televisión, La Uno lidera Nochebuena gracias a Telepasión y especiales musicales. Por su parte, la académica Kate Crawford muestra su preocupación por el impacto social de la inteligencia artificial.</description>
+      <pubDate>Sun, 27 Dec 2026 07:46:43 +0000</pubDate>
+      <guid isPermaLink="false">929b040a-6413-4435-bf7e-978722d46d37</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-27.mp3" length="3736297" type="audio/mpeg" />
+      <itunes:duration>00:05:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>26 de diciembre — EDICIÓN SUBSTACK</title>
       <description>Repasamos una completa selección de aplicaciones y dispositivos para el día a día. Además, analizamos una carta personal sobre el exceso de narraciones en redes sociales y descubrimos por qué no siempre se debe integrar la inteligencia artificial en las empresas.</description>
