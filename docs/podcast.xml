@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sun, 27 Dec 2026 07:48:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:49:19 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>28 de diciembre — El discurso del rey Felipe VI arrasa en televisión</title>
+      <description>El discurso navideño del rey Felipe VI firma su mejor cuota de pantalla desde dos mil veinte. Además, las plataformas de streaming cancelan diez series y la película Vengadores Doomsday supera los mil quinientos millones en todo el mundo.</description>
+      <pubDate>Mon, 28 Dec 2026 07:47:00 +0000</pubDate>
+      <guid isPermaLink="false">9ef29b07-e39e-4a4e-bb06-7556b05073b0</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-28.mp3" length="4682666" type="audio/mpeg" />
+      <itunes:duration>00:06:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>27 de diciembre — El mensaje del rey Felipe marca mínimo de espectadores</title>
       <description>El mensaje navideño del rey Felipe VI registra un mínimo histórico de espectadores, aunque logra su mejor cuota de pantalla desde dos mil veinte. En televisión, La Uno lidera Nochebuena gracias a Telepasión y especiales musicales. Por su parte, la académica Kate Crawford muestra su preocupación por el impacto social de la inteligencia artificial.</description>

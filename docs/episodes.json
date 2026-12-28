@@ -5822,5 +5822,40 @@
         "start_ms": 304188
       }
     ]
+  },
+  {
+    "guid": "9ef29b07-e39e-4a4e-bb06-7556b05073b0",
+    "title": "28 de diciembre — El discurso del rey Felipe VI arrasa en televisión",
+    "description": "El discurso navideño del rey Felipe VI firma su mejor cuota de pantalla desde dos mil veinte. Además, las plataformas de streaming cancelan diez series y la película Vengadores Doomsday supera los mil quinientos millones en todo el mundo.",
+    "pub_date": "2026-12-28T07:47:00.480781+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-28.mp3",
+    "file_size": 4682666,
+    "duration_seconds": 389,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 25376
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 114361
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 234587
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 305959
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 382972
+      }
+    ]
   }
 ]
