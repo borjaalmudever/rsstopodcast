@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Mon, 28 Dec 2026 07:49:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:49:40 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>29 de diciembre — Antena tres lidera la jornada y Mediaset es condenada</title>
+      <description>Antena tres se corona como la cadena líder del día y Mediaset es condenada a pagar un millón ochocientos mil euros a Cayetano Rivera. Además, Taylor Swift cierra una colaboración con Bad Gyal tras ofrecerle cuatro millones de euros y Avengers: Doomsday arrasa en taquilla.</description>
+      <pubDate>Tue, 29 Dec 2026 07:46:30 +0000</pubDate>
+      <guid isPermaLink="false">d404beb6-fe40-44e3-91c5-d1e5b7099862</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-29.mp3" length="5972000" type="audio/mpeg" />
+      <itunes:duration>00:08:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>28 de diciembre — El discurso del rey Felipe VI arrasa en televisión</title>
       <description>El discurso navideño del rey Felipe VI firma su mejor cuota de pantalla desde dos mil veinte. Además, las plataformas de streaming cancelan diez series y la película Vengadores Doomsday supera los mil quinientos millones en todo el mundo.</description>

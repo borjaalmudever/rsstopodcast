@@ -5857,5 +5857,40 @@
         "start_ms": 382972
       }
     ]
+  },
+  {
+    "guid": "d404beb6-fe40-44e3-91c5-d1e5b7099862",
+    "title": "29 de diciembre — Antena tres lidera la jornada y Mediaset es condenada",
+    "description": "Antena tres se corona como la cadena líder del día y Mediaset es condenada a pagar un millón ochocientos mil euros a Cayetano Rivera. Además, Taylor Swift cierra una colaboración con Bad Gyal tras ofrecerle cuatro millones de euros y Avengers: Doomsday arrasa en taquilla.",
+    "pub_date": "2026-12-29T07:46:30.688429+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-29.mp3",
+    "file_size": 5972000,
+    "duration_seconds": 496,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 17043
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 183430
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 291017
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 393900
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 490327
+      }
+    ]
   }
 ]
