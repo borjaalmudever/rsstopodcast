@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Tue, 29 Dec 2026 07:49:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:50:02 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>30 de diciembre — Antena Tres lidera las audiencias de televisión</title>
+      <description>Antena Tres se consolida como la cadena líder del día y del mes. Además, la serie Harry Potter bate récords históricos de audiencia en streaming con cuarenta y seis millones de espectadores.</description>
+      <pubDate>Wed, 30 Dec 2026 07:46:55 +0000</pubDate>
+      <guid isPermaLink="false">73cb966a-cc0c-4940-9675-3aa1f0854aa9</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-30.mp3" length="5599853" type="audio/mpeg" />
+      <itunes:duration>00:07:45</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>29 de diciembre — Antena tres lidera la jornada y Mediaset es condenada</title>
       <description>Antena tres se corona como la cadena líder del día y Mediaset es condenada a pagar un millón ochocientos mil euros a Cayetano Rivera. Además, Taylor Swift cierra una colaboración con Bad Gyal tras ofrecerle cuatro millones de euros y Avengers: Doomsday arrasa en taquilla.</description>

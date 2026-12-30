@@ -5892,5 +5892,40 @@
         "start_ms": 490327
       }
     ]
+  },
+  {
+    "guid": "73cb966a-cc0c-4940-9675-3aa1f0854aa9",
+    "title": "30 de diciembre — Antena Tres lidera las audiencias de televisión",
+    "description": "Antena Tres se consolida como la cadena líder del día y del mes. Además, la serie Harry Potter bate récords históricos de audiencia en streaming con cuarenta y seis millones de espectadores.",
+    "pub_date": "2026-12-30T07:46:55.290633+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-30.mp3",
+    "file_size": 5599853,
+    "duration_seconds": 465,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 25011
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 190359
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 286843
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 365879
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 459349
+      }
+    ]
   }
 ]
