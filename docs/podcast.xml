@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Wed, 30 Dec 2026 07:50:02 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:49:34 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>31 de diciembre — La Uno lidera las audiencias anuales tras quince años</title>
+      <description>La Uno de Televisión Española ha conseguido liderar las audiencias anuales por primera vez en quince años gracias al gran empuje del fútbol. Además, Antena tres se ha quedado en la segunda posición a una distancia muy corta consolidándose como la cadena privada líder.</description>
+      <pubDate>Thu, 31 Dec 2026 07:46:52 +0000</pubDate>
+      <guid isPermaLink="false">5d988817-a084-4d1d-8c84-d29aafdf90ab</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-31.mp3" length="5226766" type="audio/mpeg" />
+      <itunes:duration>00:07:14</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>30 de diciembre — Antena Tres lidera las audiencias de televisión</title>
       <description>Antena Tres se consolida como la cadena líder del día y del mes. Además, la serie Harry Potter bate récords históricos de audiencia en streaming con cuarenta y seis millones de espectadores.</description>

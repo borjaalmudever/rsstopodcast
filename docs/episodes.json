@@ -5927,5 +5927,40 @@
         "start_ms": 459349
       }
     ]
+  },
+  {
+    "guid": "5d988817-a084-4d1d-8c84-d29aafdf90ab",
+    "title": "31 de diciembre — La Uno lidera las audiencias anuales tras quince años",
+    "description": "La Uno de Televisión Española ha conseguido liderar las audiencias anuales por primera vez en quince años gracias al gran empuje del fútbol. Además, Antena tres se ha quedado en la segunda posición a una distancia muy corta consolidándose como la cadena privada líder.",
+    "pub_date": "2026-12-31T07:46:52.622722+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2026-12-31.mp3",
+    "file_size": 5226766,
+    "duration_seconds": 434,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18010
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 154314
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 275526
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 351170
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 428288
+      }
+    ]
   }
 ]
