@@ -899,7 +899,7 @@ def normalize_for_tts(text: str) -> str:
 # en la system instruction, no repetidas dentro de cada prompt: Gemini las
 # respeta de forma bastante más consistente ahí que embebidas en el turno de
 # usuario, y además quedan fuera del texto variable.
-SYSTEM_LOCUTOR = """Eres el guionista y locutor de un podcast diario de noticias en español de España.
+SYSTEM_LOCUTOR = """Eres el guionista y locutor de un podcast de noticias y actualidad en español de España.
 
 Todo lo que escribes se va a leer EN VOZ ALTA con un sintetizador de voz, así que:
 
@@ -925,7 +925,7 @@ VERACIDAD
 - No uses adjetivos interpretativos o sensacionalistas ("trágico", "arrasó", "conmovió profundamente" y similares) salvo que aparezcan en el material; cuenta el hecho con un tono neutro.
 - No atribuyas declaraciones ni intenciones que no aparezcan recogidas en el material."""
 
-SYSTEM_META = """Eres el editor de un podcast diario de noticias en español de España.
+SYSTEM_META = """Eres el editor de un podcast de noticias y actualidad en español de España.
 
 Redactas el titular y la descripción del episodio a partir del guion que se te entrega.
 Escribes en español natural, sin markdown, y ciñéndote exclusivamente a lo que el guion dice."""
@@ -1242,7 +1242,8 @@ def build_folder_segment(folder_name: str, entries: list, client, word_budget: i
     # Aproximadamente cuántas noticias caben en el presupuesto. Es un ancla
     # mucho más fiable que la cifra de palabras: el modelo no sabe contar
     # palabras, pero sí sabe contar noticias y frases.
-    n_noticias = max(3, min(8, round(word_budget / 80)))
+    n_noticias = max(1, min(8, round(word_budget / 80)))
+    palabras_por_noticia = max(40, round(word_budget / n_noticias))
 
     instruccion_especifica = ""
     # OJO: la carpeta se llama "TELEVISIÓN" en SECTION_MUSIC. Comparar contra
@@ -1255,18 +1256,13 @@ def build_folder_segment(folder_name: str, entries: list, client, word_budget: i
 PRIORIDADES DE ESTA SECCIÓN
 - Empieza directamente con la noticia más relevante de televisión.
 - No cites cifras de audiencia, share ni espectadores.
-- Si hay menos noticias de las indicadas, usa las que haya.
-"""
-    elif folder_name.strip().upper() == "CULTURA POP":
-        instruccion_especifica = """
-PRIORIDADES DE ESTA SECCIÓN
-- Variety mezcla en su feed noticias de música con las de cine y
-  televisión: quédate solo con las musicales de Variety y descarta las de
-  cine o series, aunque parezcan relevantes — esas ya tienen su sitio en la
-  sección de POPCORN.
 """
 
-    prompt = f"""Sección del episodio de hoy: "{folder_name}"
+    encabezado_seccion = "Sección del episodio de hoy"
+    if folder_name.strip().upper() in {"NOTICIAS DE INTERNET", "HERRAMIENTAS ONLINE"}:
+        encabezado_seccion = "Sección de la edición de esta semana"
+
+    prompt = f"""{encabezado_seccion}: "{folder_name}"
 
 MATERIALES DISPONIBLES (título, fuente y resumen). Hay bastantes más de los
 que caben en el tiempo asignado, y esa es la idea: sobran a propósito.
@@ -1281,6 +1277,8 @@ SELECCIÓN
   más le importen al oyente por relevancia, no por ser las más recientes.
 - Descarta sin miramientos lo menor, lo repetido y lo de relleno: el resto de
   artículos se quedan fuera y no pasa nada.
+- Si hay menos noticias de las indicadas, usa todas las disponibles que
+  merezcan la pena.
 - Si dos artículos cuentan la misma noticia, cuéntala una sola vez y cita
   ambas fuentes; no la repitas como si fueran dos asuntos distintos.
 - Agrupa los temas relacionados y enlázalos entre sí, de forma que el segmento
@@ -1303,17 +1301,17 @@ SELECCIÓN
   primeros candidatos a caerse si falta espacio.
 
 EXTENSIÓN
-- Alrededor de {word_budget} palabras: entre tres y cinco frases por noticia.
+- Alrededor de {word_budget} palabras en total, unas {palabras_por_noticia}
+  palabras por noticia: entre dos y cuatro frases por noticia según el espacio.
 - Si ves que se te va de las manos, quita una noticia entera antes que alargar
   las frases.
 - Cierra siempre con una frase terminada. Terminar antes de lo previsto con
   una idea completa es mejor resultado que llegar al límite a mitad de una.
 
 ARRANQUE Y CIERRE
-- La transición que suena justo antes ya ha anunciado la sección y ya han
-  sonado la portada y, según el día, otras secciones: tu primera palabra
-  forma parte ya de la primera noticia, sin saludos, sin presentaciones y sin
-  nombrar la sección.
+- La transición que suena justo antes ya ha anunciado la sección: tu primera
+  palabra forma parte ya de la primera noticia, sin saludos, sin
+  presentaciones y sin nombrar la sección.
 - Termina también en la última noticia, sin despedida.
 
 FUENTES

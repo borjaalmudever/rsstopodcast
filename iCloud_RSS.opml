@@ -6,8 +6,9 @@
 <body>
 <outline text="CULTURA POP" title="CULTURA POP">
 <outline text="Yé Né Sé Pop" type="rss" htmlUrl="https://jenesaispop.com/" xmlUrl="https://jenesaispop.com/feed/" title="Yé Né Sé Pop" />
-<outline text="Variety" type="rss" htmlUrl="https://variety.com" title="Variety" xmlUrl="https://feeds.feedburner.com/variety/boxofficeandratings/tvratings" />
-<outline text="Dazed" type="rss" htmlUrl="https://www.dazeddigital.com/" title="The Drop by Dazed" xmlUrl="https://feeds.feedburner.com/kill-the-newsletter/wK4mBNUKANg" />
+<outline text="Variety" type="rss" htmlUrl="https://variety.com" title="Variety" xmlUrl="https://variety.com/v/music/feed/" />
+<outline text="Dazed" type="rss" htmlUrl="https://www.dazeddigital.com/" title="Dazed" xmlUrl="https://www.dazeddigital.com/rss" />
+<outline text="Billboard" type="rss" htmlUrl="https://www.billboard.com/c/music/" title="Billboard" xmlUrl="https://www.billboard.com/c/music/feed/" />
 </outline>
 <outline title="GEEK" text="GEEK">
 <outline title="Ars Technica" text="Ars Technica" htmlUrl="https://arstechnica.com/gadgets" xmlUrl="https://arstechnica.com/gadgets/feed" type="rss" />

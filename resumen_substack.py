@@ -92,8 +92,10 @@ CIFRAS Y SÍMBOLOS
 CONTENIDO
 - Resumes lo esencial de la publicación, destacas lo más interesante y añades una reflexión
   personal breve, siempre a partir de lo que dice el texto que se te entrega.
-- Solo afirmas aquello que aparezca de forma explícita en ese texto; si algo no está, no lo
-  inventas.
+- Como hechos, solo afirmas aquello que aparezca de forma explícita en ese texto; si algo no
+  está, no lo inventas.
+- Puedes añadir una valoración personal breve ("me parece", "creo que"), siempre presentada
+  como opinión y sin añadir datos, causas ni consecuencias que no estén en el texto.
 - No deduzcas causas, consecuencias ni comparaciones que el texto no diga explícitamente.
 - Si el texto presenta algo como opinión, rumor o previsión, no lo presentes como un hecho
   confirmado; y no uses adjetivos sensacionalistas que el texto no emplee."""
@@ -188,6 +190,11 @@ def fetch_substack_entries(feeds: list, hours: int, now: datetime = None) -> lis
 
 
 # ---------- Guiones ----------
+
+def quitar_marcas_voz(texto: str) -> str:
+    """Quita las marcas [A]/[B] al inicio de línea antes de pasar el guion al modelo."""
+    return re.sub(r"^\[[AB]\]\s*", "", texto, flags=re.M)
+
 
 def build_bienvenida_substack(dt: datetime, client, claude_client=None) -> str:
     fecha_natural = f"{rf.DIAS_ES[dt.weekday()]} {dt.day} de {rf.MESES_ES[dt.month - 1]}"
@@ -466,7 +473,8 @@ def main():
     print("Generando descripción del episodio...")
     partes_transcripcion = [bienvenida_text] + list(segment_texts.values()) + reflexiones_clip_texts
     guion_texto = "\n\n".join(partes_transcripcion)
-    meta = rf.build_title_and_description(date_str, guion_texto, client, claude_client)
+    meta = rf.build_title_and_description(
+        date_str, quitar_marcas_voz(guion_texto), client, claude_client)
     episode_title = f"{now.day} de {rf.MESES_ES[now.month - 1]} — EDICIÓN SUBSTACK"
     episode_description = meta.get("descripcion", "Resumen de las publicaciones de Substack de la semana.")
 

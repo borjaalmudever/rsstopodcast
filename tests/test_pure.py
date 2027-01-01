@@ -94,6 +94,15 @@ def test_parse_opml_by_folder(tmp_path):
     }
 
 
+def test_opml_cultura_pop_usa_nombres_visibles_simples():
+    folders = rf.parse_opml_by_folder(str(ROOT / "iCloud_RSS.opml"))
+    nombres = [titulo for titulo, _ in folders["CULTURA POP"]]
+    assert "Dazed" in nombres
+    assert "Billboard" in nombres
+    assert "The Drop by Dazed" not in nombres
+    assert "Billboard Music" not in nombres
+
+
 # ---------- Capítulos ----------
 
 def test_compute_chapters_diario():
@@ -267,3 +276,68 @@ def test_validar_meta_episodio_rechaza(data, fragmento):
     meta, errores = rf.validar_meta_episodio(data)
     assert meta == {}
     assert any(fragmento in e for e in errores)
+
+
+# ---------- Instrucciones de guion ----------
+
+def _capturar_prompt_segmento(monkeypatch, folder_name, word_budget):
+    capturado = {}
+
+    def fake_generate(client, claude_client, prompt, system_instruction=None, **kwargs):
+        capturado["prompt"] = prompt
+        capturado["system"] = system_instruction
+        return "Texto de prueba completo.", False
+
+    monkeypatch.setattr(rf, "generate_script", fake_generate)
+    entry = {
+        "feed": "Fuente",
+        "title": "Titular",
+        "summary": "Resumen",
+        "published": datetime.now(),
+    }
+    rf.build_folder_segment(folder_name, [entry], None, word_budget, dt=datetime.now())
+    return capturado
+
+
+def test_instrucciones_de_sistema_genericas():
+    assert "podcast de noticias y actualidad" in rf.SYSTEM_LOCUTOR
+    assert "podcast de noticias y actualidad" in rf.SYSTEM_META
+    assert "podcast diario" not in rf.SYSTEM_LOCUTOR
+    assert "podcast diario" not in rf.SYSTEM_META
+
+
+def test_prompt_segmento_sin_filtro_obsoleto_de_variety(monkeypatch):
+    prompt = _capturar_prompt_segmento(monkeypatch, "CULTURA POP", 300)["prompt"]
+    assert "Variety mezcla" not in prompt
+    assert "descarta las de cine o series" not in prompt
+    assert "portada" not in prompt
+
+
+def test_prompt_segmento_ajusta_noticias_y_frases(monkeypatch):
+    prompt = _capturar_prompt_segmento(monkeypatch, "GEEK", 120)["prompt"]
+    prompt = re.sub(r"\s+", " ", prompt)
+    assert "las 2 noticias" in prompt
+    assert "unas 60 palabras por noticia" in prompt
+    assert "dos y cuatro frases" in prompt
+    assert "Si hay menos noticias de las indicadas" in prompt
+
+
+def test_prompt_seccion_substack_usa_contexto_semanal(monkeypatch):
+    semanal = _capturar_prompt_segmento(monkeypatch, "NOTICIAS DE INTERNET", 300)["prompt"]
+    diario = _capturar_prompt_segmento(monkeypatch, "GEEK", 300)["prompt"]
+    assert semanal.startswith('Sección de la edición de esta semana: "NOTICIAS DE INTERNET"')
+    assert diario.startswith('Sección del episodio de hoy: "GEEK"')
+
+
+def test_system_reflexion_distingue_hechos_y_opinion():
+    system = re.sub(r"\s+", " ", rs.SYSTEM_REFLEXION)
+    assert "Como hechos" in system
+    assert "valoración personal" in system
+    assert "presentada como opinión" in system
+
+
+def test_quitar_marcas_voz():
+    texto = "Bienvenida.\n\n[A] Vamos con...\n\n[B] Vamos con...\n\nTexto [A] interior."
+    assert rs.quitar_marcas_voz(texto) == (
+        "Bienvenida.\n\nVamos con...\n\nVamos con...\n\nTexto [A] interior."
+    )
