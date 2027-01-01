@@ -1,0 +1,185 @@
+import json
+import re
+import xml.etree.ElementTree as ET
+from datetime import date, datetime
+from pathlib import Path
+
+import pytest
+
+import generar_feed_podcast as feed
+import resumen_feeds as rf
+import resumen_substack as rs
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+# ---------- Texto / TTS ----------
+
+@pytest.mark.parametrize("n, esperado", [
+    (0, "cero"),
+    (21, "veintiuno"),
+    (100, "cien"),
+    (101, "ciento uno"),
+    (1000, "mil"),
+    (1896, "mil ochocientos noventa y seis"),
+    (2001, "dos mil uno"),
+    (1_000_000, "1000000"),
+    (-5, "-5"),
+])
+def test_numero_a_palabras(n, esperado):
+    assert rf.numero_a_palabras(n) == esperado
+
+
+def test_normalize_for_tts():
+    texto = "El 7,4 % de 1.744 € y 1896; 21 mil y uno millones."
+    salida = rf.normalize_for_tts(texto)
+    assert "siete coma cuatro" in salida
+    assert "1.744" not in salida
+    assert "mil setecientos cuarenta y cuatro euros" in salida
+    assert "mil ochocientos noventa y seis" in salida
+    assert "veintiún mil" in salida
+    assert "un millones" in salida
+    assert "7,4" not in salida
+    # Por encima de un millón numero_a_palabras deja la cifra tal cual (comportamiento actual).
+    assert rf.numero_a_palabras(1_744_000) == "1744000"
+
+
+def test_normalize_for_tts_pronunciaciones():
+    assert rf.aplicar_pronunciaciones("Lo cuenta jenesaispop.com") == "Lo cuenta Yé-Né-Sé Pop"
+
+
+@pytest.mark.parametrize("entrada, esperado", [
+    ("Uno. Dos", "Uno."),
+    ("Uno", ""),
+    ("Uno. ", "Uno."),
+    ("Uno. Dos.", "Uno. Dos."),
+    ("Primera frase. Segunda a medias", "Primera frase."),
+])
+def test_recortar_a_frase_completa(entrada, esperado):
+    assert rf.recortar_a_frase_completa(entrada) == esperado
+
+
+def test_fechas_en_titulo():
+    assert rf._fechas_en_titulo("CURVAS VIERNES 13 NOVIEMBRE 2026", 2026) == {date(2026, 11, 13)}
+    assert rf._fechas_en_titulo("(01/02/2026) repaso 2/3", 2026) == {date(2026, 3, 2)}
+    assert rf._fechas_en_titulo("2026-11-13", 2026) == {date(2026, 11, 13)}
+    assert rf._fechas_en_titulo("31/02", 2026) == set()
+
+
+def test_build_music_envelope_expr():
+    expr = rf.build_music_envelope_expr(10)
+    assert expr.startswith("if(lt(t,0.3),")
+    assert "if(lt(t,2.1),1.0-(t-0.8)/1.3*(1.0-" in expr
+    assert "if(lt(t,11.5)," in expr
+    assert "if(lt(t,12.7)," in expr
+
+
+# ---------- OPML ----------
+
+def test_parse_opml_by_folder(tmp_path):
+    opml = tmp_path / "feeds.opml"
+    opml.write_text("""<?xml version="1.0"?>
+<opml version="2.0"><body>
+  <outline title="GEEK">
+    <outline title="Xataka" xmlUrl="https://xataka.com/feed" />
+    <outline title="Sin url" />
+  </outline>
+  <outline title="Suelto" xmlUrl="https://suelto.example/feed" />
+</body></opml>""", encoding="utf-8")
+    folders = rf.parse_opml_by_folder(str(opml))
+    assert folders == {
+        "GEEK": [("Xataka", "https://xataka.com/feed")],
+        "Sin carpeta": [("Suelto", "https://suelto.example/feed")],
+    }
+
+
+# ---------- Capítulos ----------
+
+def test_compute_chapters_diario():
+    chapters = rf.compute_chapters_diario(
+        1000, 500, [("A", 2000), ("B", 3000)], 1500, 800
+    )
+    assert chapters == [
+        {"title": "Introducción", "start_ms": 0.0, "end_ms": 1500},
+        {"title": "A", "start_ms": 700, "end_ms": 2700},
+        {"title": "B", "start_ms": 1900, "end_ms": 4900},
+        {"title": "Cierre", "start_ms": 4100, "end_ms": 5600},
+    ]
+
+
+def test_compute_chapters_substack():
+    chapters = rs.compute_chapters_substack(
+        1000, 500, [("A", 2000), ("B", 3000)], 1500, 600
+    )
+    assert chapters == [
+        {"title": "Introducción", "start_ms": 0.0, "end_ms": 2100},
+        {"title": "A", "start_ms": 2700, "end_ms": 4700},
+        {"title": "B", "start_ms": 5300, "end_ms": 8300},
+        {"title": "Cierre", "start_ms": 8900, "end_ms": 10400},
+    ]
+
+
+# ---------- Feed RSS ----------
+
+def test_build_rss_escapa_atributos():
+    episodio = {
+        "guid": "g1",
+        "title": "Título con & y <cosas>",
+        "description": "Descripción",
+        "pub_date": "2026-01-02T10:00:00+00:00",
+        "mp3_url": 'https://example.com/a"b.mp3',
+        "file_size": 10,
+        "duration_seconds": 61,
+        "image_url": 'https://example.com/i"m.jpg',
+    }
+    rss = feed.build_rss([episodio], "https://example.com/base/", "https://example.com",
+                         "Título", "Desc", "@autor")
+    root = ET.fromstring(rss)
+    item = root.find("./channel/item")
+    assert item.find("enclosure").get("url") == 'https://example.com/a"b.mp3'
+    assert item.find("{http://www.itunes.com/dtds/podcast-1.0.dtd}image").get("href") == 'https://example.com/i"m.jpg'
+    assert item.find("title").text == "Título con & y <cosas>"
+
+
+def test_build_rss_orden_por_fecha_real():
+    eps = [
+        {"guid": "a", "title": "Antiguo", "description": "", "pub_date": "2026-01-01T23:00:00-02:00",
+         "mp3_url": "u1", "duration_seconds": 1},
+        {"guid": "b", "title": "Nuevo", "description": "", "pub_date": "2026-01-02T00:30:00+00:00",
+         "mp3_url": "u2", "duration_seconds": 1},
+    ]
+    rss = feed.build_rss(eps, "https://example.com", "https://example.com", "t", "d", "a")
+    root = ET.fromstring(rss)
+    titulos = [i.find("title").text for i in root.findall("./channel/item")]
+    # 2026-01-01T23:00-02:00 == 2026-01-02T01:00Z, posterior a 00:30Z
+    assert titulos == ["Antiguo", "Nuevo"]
+
+
+def test_build_rss_dorado():
+    episodes = json.loads((ROOT / "docs" / "episodes.json").read_text(encoding="utf-8"))
+    actual = (ROOT / "docs" / "podcast.xml").read_text(encoding="utf-8")
+    generado = feed.build_rss(
+        episodes,
+        "https://borjaalmudever.github.io/rsstopodcast",
+        "https://borja.almudever.com",
+        "Mis feeds al día",
+        "Resumen diario en audio de mis feeds, generado automáticamente.",
+        "@borjaalmudever",
+    )
+    patron = re.compile(r"<lastBuildDate>.*?</lastBuildDate>")
+    assert patron.sub("<lastBuildDate/>", generado) == patron.sub("<lastBuildDate/>", actual)
+
+
+# ---------- Escritura atómica ----------
+
+def test_escribir_texto_atomico(tmp_path):
+    destino = tmp_path / "datos.json"
+    rf.escribir_texto_atomico(destino, '{"a": 1}')
+    assert destino.read_text(encoding="utf-8") == '{"a": 1}'
+    assert list(tmp_path.glob("*.tmp")) == []
+    assert list(tmp_path.glob(".*.tmp")) == []
+
+
+def test_fetch_recent_entries_sin_feeds():
+    assert rf.fetch_recent_entries([], 24) == []
+    assert rs.fetch_substack_entries([], 168) == []

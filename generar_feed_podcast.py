@@ -13,10 +13,17 @@ Uso:
 
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
+
+
+def _write_text_atomic(path: Path, text: str, encoding: str = "utf-8"):
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text, encoding=encoding)
+    os.replace(tmp, path)
 
 
 def build_rss(episodes: list, base_url: str, website: str, title: str, description: str, author: str) -> str:
@@ -24,7 +31,7 @@ def build_rss(episodes: list, base_url: str, website: str, title: str, descripti
     website = website.rstrip("/")
     items_xml = []
 
-    ordered = sorted(episodes, key=lambda e: e["pub_date"], reverse=True)
+    ordered = sorted(episodes, key=lambda e: datetime.fromisoformat(e["pub_date"]), reverse=True)
 
     for ep in ordered:
         pub_dt = datetime.fromisoformat(ep["pub_date"])
@@ -38,7 +45,7 @@ def build_rss(episodes: list, base_url: str, website: str, title: str, descripti
             # Episode art: Apple Podcasts usa esto para mostrar una
             # portada distinta a la del canal en episodios concretos
             # (p.ej. la edición Substack de los sábados).
-            image_xml = f'\n      <itunes:image href="{escape(ep["image_url"])}" />'
+            image_xml = f'\n      <itunes:image href={quoteattr(ep["image_url"])} />'
 
         items_xml.append(f"""
     <item>
@@ -46,7 +53,7 @@ def build_rss(episodes: list, base_url: str, website: str, title: str, descripti
       <description>{escape(ep['description'])}</description>
       <pubDate>{pub_rfc2822}</pubDate>
       <guid isPermaLink="false">{escape(ep['guid'])}</guid>
-      <enclosure url="{escape(ep['mp3_url'])}" length="{ep.get('file_size', 0)}" type="audio/mpeg" />
+      <enclosure url={quoteattr(ep['mp3_url'])} length="{ep.get('file_size', 0)}" type="audio/mpeg" />
       <itunes:duration>{duration_str}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>{image_xml}
     </item>""")
@@ -58,16 +65,16 @@ def build_rss(episodes: list, base_url: str, website: str, title: str, descripti
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{escape(title)}</title>
-    <link>{website}</link>
+    <link>{escape(website)}</link>
     <language>es-es</language>
     <description>{escape(description)}</description>
     <itunes:author>{escape(author)}</itunes:author>
     <itunes:explicit>false</itunes:explicit>
-    <itunes:image href="{cover_url}" />
+    <itunes:image href={quoteattr(cover_url)} />
     <image>
-      <url>{cover_url}</url>
+      <url>{escape(cover_url)}</url>
       <title>{escape(title)}</title>
-      <link>{website}</link>
+      <link>{escape(website)}</link>
     </image>
     <itunes:category text="News" />
     <lastBuildDate>{last_build}</lastBuildDate>
@@ -92,11 +99,11 @@ def main():
 
     docs_dir = Path(args.docs_dir)
     episodes_path = docs_dir / "episodes.json"
-    episodes = json.loads(episodes_path.read_text()) if episodes_path.exists() else []
+    episodes = json.loads(episodes_path.read_text(encoding="utf-8")) if episodes_path.exists() else []
 
     rss = build_rss(episodes, args.base_url, args.website, args.title, args.description, args.author)
     out_path = docs_dir / "podcast.xml"
-    out_path.write_text(rss, encoding="utf-8")
+    _write_text_atomic(out_path, rss)
     print(f"Feed escrito en {out_path} con {len(episodes)} episodios.")
 
 

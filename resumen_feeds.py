@@ -37,21 +37,26 @@ Variables de entorno opcionales:
 """
 
 import argparse
+import functools
 import json
 import math
 import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import uuid
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import feedparser
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 try:
     from google import genai
@@ -88,6 +93,27 @@ TRANSICIONES = [
 ]
 
 TZ_LOCAL = ZoneInfo("Europe/Madrid")
+
+
+def escribir_texto_atomico(path, texto: str, encoding: str = "utf-8"):
+    """Escribe un fichero vía temporal + os.replace, para no dejarlo a medias
+    si el proceso muere durante la escritura. Mismo contenido final."""
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(texto, encoding=encoding)
+    os.replace(tmp, path)
+
+
+def ejecutar_comando(cmd: list):
+    """Ejecuta un comando externo (ffmpeg/ffprobe) y, si falla, muestra el
+    comando y su stderr antes de propagar el error (sin `capture_output`,
+    el diagnóstico se perdía)."""
+    result = subprocess.run(cmd, capture_output=True)
+    if result.returncode != 0:
+        stderr = result.stderr.decode("utf-8", errors="replace")
+        print(f"  [error] falló {' '.join(map(str, cmd))}: {stderr.strip()[:2000]}")
+        result.check_returncode()
+    return result
 
 
 # El alias "-latest" apunta siempre al último modelo de la familia y puede
@@ -480,10 +506,37 @@ def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+_thread_local = threading.local()
+
+
+def _sesion_http():
+    """Sesión requests propia de cada hilo, con reintentos ante fallos
+    transitorios (conexión, timeout, 429/5xx). Se usa una por hilo porque
+    requests.Session no es thread-safe."""
+    session = getattr(_thread_local, "session", None)
+    if session is None:
+        retry = Retry(
+            total=2,
+            connect=2,
+            read=2,
+            status=2,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({"GET"}),
+            respect_retry_after_header=True,
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        session = requests.Session()
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        _thread_local.session = session
+    return session
+
+
 def _parse_feed(url: str):
     """Descarga y parsea un feed con timeout. feedparser.parse(url) no admite
     timeout: un feed que no responde bloquearía todo el job."""
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT_RSS}, timeout=20)
+    resp = _sesion_http().get(url, headers={"User-Agent": USER_AGENT_RSS}, timeout=20)
     resp.raise_for_status()
     return feedparser.parse(resp.content)
 
@@ -496,16 +549,33 @@ def _fecha_publicacion(entry):
     return None
 
 
+def _leer_feed(feed_title: str, url: str):
+    """Descarga un feed sin lanzar: devuelve (feed_title, parsed, error)."""
+    try:
+        return feed_title, _parse_feed(url), None
+    except Exception as e:
+        return feed_title, None, e
+
+
 def fetch_recent_entries(feeds: list, hours: int, max_entries: int = 40,
                          now: datetime = None) -> list:
     cutoff = (now or datetime.now(timezone.utc)) - timedelta(hours=hours)
+    if not feeds:
+        return []
+    # Las descargas son I/O puro: en paralelo y manteniendo el orden de
+    # entrada con pool.map, de modo que el resultado sea idéntico al secuencial.
+    with ThreadPoolExecutor(max_workers=min(8, len(feeds))) as pool:
+        descargas = list(pool.map(lambda f: _leer_feed(*f), feeds))
+
     entries = []
-    for feed_title, url in feeds:
-        try:
-            parsed = _parse_feed(url)
-        except Exception as e:
-            print(f"  [aviso] no se pudo leer {feed_title}: {e}")
+    for feed_title, parsed, error in descargas:
+        if error is not None:
+            print(f"  [aviso] no se pudo leer {feed_title}: {error}")
             continue
+        if not parsed.entries:
+            print(f"  [aviso] {feed_title}: 0 entradas (bozo={getattr(parsed, 'bozo', False)})")
+        elif getattr(parsed, "bozo", False):
+            print(f"  [aviso] {feed_title}: feed con avisos de parseo (bozo={parsed.bozo})")
 
         for entry in parsed.entries:
             published = _fecha_publicacion(entry)
@@ -1112,13 +1182,49 @@ def text_to_speech_fish(text: str, out_path: Path, api_key: str,
     out_path.write_bytes(resp.content)
 
 
-def get_duration_seconds(mp3_path: Path) -> float:
+def text_to_speech_fish_con_reintentos(text: str, out_path: Path, api_key: str,
+                                       model: str = "s2.1-pro-free", reference_id: str = None,
+                                       etiqueta: str = "", max_intentos: int = 5):
+    """Llama a Fish Audio y reintenta con espera creciente ante
+    429/500/502/503/504 o errores transitorios de red. Cualquier otro error
+    se propaga sin reintentar."""
+    for intento in range(1, max_intentos + 1):
+        try:
+            text_to_speech_fish(text, out_path, api_key, model=model, reference_id=reference_id)
+            return
+        except requests.exceptions.HTTPError as e:
+            codigo = getattr(e.response, "status_code", None)
+            if codigo not in (429, 500, 502, 503, 504) or intento == max_intentos:
+                raise
+            espera = 10 * intento
+            print(f"  [aviso] Fish Audio {codigo} en '{etiqueta}', reintento {intento}/{max_intentos - 1} en {espera}s")
+            time.sleep(espera)
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+            if intento == max_intentos:
+                raise
+            espera = 10 * intento
+            print(f"  [aviso] Fish Audio {type(e).__name__} en '{etiqueta}', "
+                  f"reintento {intento}/{max_intentos - 1} en {espera}s")
+            time.sleep(espera)
+
+
+@functools.lru_cache(maxsize=64)
+def _duracion_cached(path_str: str, mtime_ns: int, size: int) -> float:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(mp3_path)],
-        capture_output=True, text=True, check=True,
+         "-of", "default=noprint_wrappers=1:nokey=1", path_str],
+        capture_output=True, text=True,
     )
+    if result.returncode != 0:
+        print(f"  [error] falló ffprobe sobre {path_str}: {result.stderr.strip()[:2000]}")
+        result.check_returncode()
     return float(result.stdout.strip())
+
+
+def get_duration_seconds(mp3_path: Path) -> float:
+    p = Path(mp3_path)
+    st = p.stat()
+    return _duracion_cached(str(p), st.st_mtime_ns, st.st_size)
 
 
 def _loudnorm_pass(in_path: Path, out_path: Path, target_lufs: float, true_peak: float):
@@ -1128,7 +1234,7 @@ def _loudnorm_pass(in_path: Path, out_path: Path, target_lufs: float, true_peak:
     cmd = ["ffmpeg", "-y", "-i", str(in_path), "-af",
            f"loudnorm=I={target_lufs}:TP={true_peak}:LRA=7",
            "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    ejecutar_comando(cmd)
 
 
 def normalize_voice_audio(in_path: Path, out_path: Path):
@@ -1162,7 +1268,7 @@ def concatenate_segments(segment_paths: list, out_path: Path):
     filter_complex = normalize + f"{concat_inputs}concat=n={n}:v=0:a=1[out]"
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", filter_complex,
            "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    ejecutar_comando(cmd)
 
 
 def db_to_amplitude(db: float) -> float:
@@ -1226,7 +1332,7 @@ def mix_section_audio(voice_path: Path, music_path: Path, out_path: Path):
         "-map", "[out]", "-t", str(total_len),
         "-c:a", "libmp3lame", "-b:a", "96k", str(out_path),
     ]
-    subprocess.run(cmd, check=True, capture_output=True)
+    ejecutar_comando(cmd)
 
 
 def crossfade_chain(paths: list, out_path: Path, crossfade_sec: float = MUSIC_CROSSFADE_SEC):
@@ -1255,7 +1361,7 @@ def crossfade_chain(paths: list, out_path: Path, crossfade_sec: float = MUSIC_CR
 
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", filter_complex,
            "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    ejecutar_comando(cmd)
 
 
 def write_chapters(mp3_path: Path, chapters: list):
@@ -1292,8 +1398,26 @@ def write_chapters(mp3_path: Path, chapters: list):
 def locucion_normalizada(text: str, raw_path: Path, out_path: Path, api_key: str,
                          model: str, reference_id: str = None):
     """TTS de una locución (intro o sección) seguido de su normalización de volumen."""
-    text_to_speech_fish(text, raw_path, api_key, model=model, reference_id=reference_id)
+    text_to_speech_fish_con_reintentos(text, raw_path, api_key, model=model,
+                                       reference_id=reference_id, etiqueta=out_path.stem)
     normalize_voice_audio(raw_path, out_path)
+
+
+def compute_chapters_diario(intro_dur_ms: float, cabecera_dur_ms: float,
+                            section_durations_ms: list, cierre_dur_ms: float,
+                            crossfade_ms: float) -> list:
+    """Calcula los capítulos del episodio diario a partir de las duraciones.
+    section_durations_ms: lista de tuplas (nombre, duración_ms) en orden."""
+    chapters = [{"title": "Introducción", "start_ms": 0.0,
+                 "end_ms": intro_dur_ms + cabecera_dur_ms}]
+    cursor_ms = intro_dur_ms + cabecera_dur_ms
+    for folder_name, dur in section_durations_ms:
+        cursor_ms -= crossfade_ms
+        chapters.append({"title": folder_name, "start_ms": cursor_ms, "end_ms": cursor_ms + dur})
+        cursor_ms += dur
+    cursor_ms -= crossfade_ms
+    chapters.append({"title": "Cierre", "start_ms": cursor_ms, "end_ms": cursor_ms + cierre_dur_ms})
+    return chapters
 
 
 # ---------- Main ----------
@@ -1337,7 +1461,7 @@ def main():
         sys.exit(f"Faltan ficheros de música en {music_dir}: {', '.join(missing_music)}")
 
     episodes_path = docs_dir / "episodes.json"
-    episodes = json.loads(episodes_path.read_text()) if episodes_path.exists() else []
+    episodes = json.loads(episodes_path.read_text(encoding="utf-8")) if episodes_path.exists() else []
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     claude_client = None
@@ -1355,6 +1479,11 @@ def main():
 
     now = datetime.now(timezone.utc)
     date_str = now.strftime("%Y-%m-%d")
+
+    # La efeméride (Wikipedia) es independiente de los feeds: se pide en
+    # paralelo mientras se descargan y procesan las carpetas.
+    efemeride_pool = ThreadPoolExecutor(max_workers=1)
+    fut_efemeride = efemeride_pool.submit(get_efemeride, now)
 
     # --- Recopilar entradas por carpeta ---
     folder_entries = {}
@@ -1381,6 +1510,8 @@ def main():
             print("Sin audiencias de ayer en Dos30 publicadas en las últimas 24h.")
 
     if not folder_entries:
+        fut_efemeride.cancel()
+        efemeride_pool.shutdown(wait=False, cancel_futures=True)
         print("Sin novedades en ninguna carpeta hoy. No se genera episodio.")
         return
 
@@ -1402,7 +1533,8 @@ def main():
         word_budgets[f] = max(120, min(budget, 600))
 
     # --- Efeméride + intro ---
-    efemeride = get_efemeride(now)
+    efemeride = fut_efemeride.result()
+    efemeride_pool.shutdown(wait=True)
     print("Generando introducción...")
     intro_text = build_intro_script(now, efemeride, client, claude_client)
 
@@ -1464,7 +1596,7 @@ def main():
 
     # --- Guardar transcripción interna completa ---
     full_transcript = intro_text + "\n\n" + "\n\n".join(segment_texts.values())
-    (transcripts_dir / f"{date_str}.txt").write_text(full_transcript, encoding="utf-8")
+    escribir_texto_atomico(transcripts_dir / f"{date_str}.txt", full_transcript)
 
     # --- Voz: intro + una locución por sección ---
     print("Generando audio con Fish Audio...")
@@ -1512,25 +1644,19 @@ def main():
     # Dentro del tramo con crossfade, cada unión se solapa MUSIC_CROSSFADE_SEC
     # segundos, así que ese solape se resta al offset acumulado para que los
     # capítulos sigan cuadrando con el audio real.
-    chapters = []
     crossfade_ms = MUSIC_CROSSFADE_SEC * 1000
 
     # La cabecera suena pegada al saludo/efeméride y forma parte del mismo
     # bloque de introducción: no es un capítulo aparte en la metadata.
     intro_dur = get_duration_seconds(intro_path) * 1000
     cabecera_dur = get_duration_seconds(cabecera_path) * 1000
-    chapters.append({"title": "Introducción", "start_ms": 0.0, "end_ms": intro_dur + cabecera_dur})
-    cursor_ms = intro_dur + cabecera_dur
-
-    for folder_name in ordered_sections:
-        cursor_ms -= crossfade_ms
-        dur = section_durations_ms[folder_name]
-        chapters.append({"title": folder_name, "start_ms": cursor_ms, "end_ms": cursor_ms + dur})
-        cursor_ms += dur
-
-    cursor_ms -= crossfade_ms
-    cierre_dur = get_duration_seconds(cierre_path) * 1000
-    chapters.append({"title": "Cierre", "start_ms": cursor_ms, "end_ms": cursor_ms + cierre_dur})
+    chapters = compute_chapters_diario(
+        intro_dur,
+        cabecera_dur,
+        [(folder_name, section_durations_ms[folder_name]) for folder_name in ordered_sections],
+        get_duration_seconds(cierre_path) * 1000,
+        crossfade_ms,
+    )
 
     write_chapters(final_mp3, chapters)
 
@@ -1547,7 +1673,7 @@ def main():
         "duration_seconds": int(duration_seconds),
         "chapters": [{"title": c["title"], "start_ms": int(c["start_ms"])} for c in chapters],
     })
-    episodes_path.write_text(json.dumps(episodes, indent=2, ensure_ascii=False), encoding="utf-8")
+    escribir_texto_atomico(episodes_path, json.dumps(episodes, indent=2, ensure_ascii=False))
     print(f"\nListo. Episodio generado: {final_mp3.name} ({duration_seconds/60:.1f} min)")
 
 

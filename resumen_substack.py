@@ -27,9 +27,7 @@ import json
 import math
 import os
 import re
-import subprocess
 import sys
-import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -145,13 +143,15 @@ def _entrada_substack(entry, feed_title: str, published: datetime) -> dict:
     }
 
 
-def fetch_substack_entries(feeds: list, hours: int) -> list:
+def fetch_substack_entries(feeds: list, hours: int, now: datetime = None) -> list:
     """Para cada fuente, la entrada más reciente publicada dentro de `hours`
     (si no hay ninguna, esa fuente se omite). A diferencia de
     rf.fetch_recent_entries (pensada para resúmenes cortos multi-noticia),
     aquí interesa UNA sola publicación por fuente con su autor y el texto
     más completo posible, para poder comentarla con detalle."""
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+    if not feeds:
+        return []
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(hours=hours)
     # Las descargas son I/O puro: se hacen en paralelo. Parseo y selección van en orden.
     with ThreadPoolExecutor(max_workers=min(8, len(feeds))) as pool:
         descargas = list(pool.map(lambda f: _descargar_feed(*f), feeds))
@@ -164,15 +164,17 @@ def fetch_substack_entries(feeds: list, hours: int) -> list:
         if not parsed.entries:
             print(f"  [aviso] {feed_title}: 0 entradas (bozo={parsed.bozo})")
 
-        mejor = None
+        mejor_pub = None
+        mejor_entry = None
         for entry in parsed.entries:
             published = _fecha_entrada(entry)
             if not published or published < cutoff:
                 continue
-            if mejor is None or published > mejor["published"]:
-                mejor = _entrada_substack(entry, feed_title, published)
-        if mejor:
-            results.append(mejor)
+            if mejor_pub is None or published > mejor_pub:
+                mejor_pub = published
+                mejor_entry = entry
+        if mejor_entry:
+            results.append(_entrada_substack(mejor_entry, feed_title, mejor_pub))
         else:
             print(f"  [info] sin publicaciones de {feed_title} en las últimas {hours}h")
     return results
@@ -241,7 +243,7 @@ def _silencio(duracion_sec: float, tmp_dir: str) -> Path:
     ruta = Path(tmp_dir) / f"_silencio_{str(duracion_sec).replace('.', '_')}.mp3"
     cmd = ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
            "-t", str(duracion_sec), "-c:a", "libmp3lame", "-b:a", "96k", str(ruta)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    rf.ejecutar_comando(cmd)
     return ruta
 
 
@@ -262,21 +264,21 @@ def concat_with_pauses(paths: list, pause_sec: float, out_path: Path, tmp_dir: P
     rf.concatenate_segments(intercalados, out_path)
 
 
-def _tts_con_reintentos(texto: str, ruta_salida: Path, api_key: str, modelo: str,
-                        reference_id: str, etiqueta: str):
-    """Llama a Fish Audio y reintenta con espera creciente ante 503/502/504/500/429
-    (saturación temporal del servicio). Cualquier otro error se propaga."""
-    for intento in range(1, 6):
-        try:
-            rf.text_to_speech_fish(texto, ruta_salida, api_key, model=modelo, reference_id=reference_id)
-            return
-        except requests.exceptions.HTTPError as e:
-            codigo = getattr(e.response, "status_code", None)
-            if codigo not in (429, 500, 502, 503, 504) or intento == 5:
-                raise
-            espera = 10 * intento
-            print(f"  [aviso] Fish Audio {codigo} en '{etiqueta}', reintento {intento}/4 en {espera}s")
-            time.sleep(espera)
+def compute_chapters_substack(bienvenida_ms: float, cabecera_ms: float,
+                              section_durations_ms: list, cierre_ms: float,
+                              pause_ms: float) -> list:
+    """Calcula los capítulos de la edición Substack a partir de las duraciones.
+    section_durations_ms: lista de tuplas (nombre, duración_ms) en orden."""
+    intro_end = bienvenida_ms + pause_ms + cabecera_ms
+    chapters = [{"title": "Introducción", "start_ms": 0.0, "end_ms": intro_end}]
+    cursor_ms = intro_end
+    for folder_name, dur in section_durations_ms:
+        cursor_ms += pause_ms
+        chapters.append({"title": folder_name, "start_ms": cursor_ms, "end_ms": cursor_ms + dur})
+        cursor_ms += dur
+    cursor_ms += pause_ms
+    chapters.append({"title": "Cierre", "start_ms": cursor_ms, "end_ms": cursor_ms + cierre_ms})
+    return chapters
 
 
 # ---------- Main ----------
@@ -332,6 +334,8 @@ def main():
 
     episodes_path = docs_dir / "episodes.json"
     episodes = json.loads(episodes_path.read_text(encoding="utf-8")) if episodes_path.exists() else []
+    now = datetime.now(timezone.utc)
+    date_str = now.strftime("%Y-%m-%d")
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     claude_client = None
@@ -343,9 +347,6 @@ def main():
 
     folders = rf.parse_opml_by_folder(args.opml_path)
 
-    now = datetime.now(timezone.utc)
-    date_str = now.strftime("%Y-%m-%d")
-
     # --- NOTICIAS DE INTERNET / HERRAMIENTAS ONLINE: como una sección normal del diario ---
     folder_entries = {}
     for folder_name in SECCIONES_TEXTO:
@@ -353,7 +354,7 @@ def main():
         if not feeds:
             continue
         print(f"== {folder_name} ({len(feeds)} feeds) ==")
-        entries = rf.fetch_recent_entries(feeds, args.hours)
+        entries = rf.fetch_recent_entries(feeds, args.hours, now=now)
         print(f"  {len(entries)} artículos disponibles en las últimas {args.hours}h")
         if entries:
             folder_entries[folder_name] = entries
@@ -363,7 +364,7 @@ def main():
     reflexiones_entries = []
     if reflexiones_feeds:
         print(f"== REFLEXIONES DIGITALES ({len(reflexiones_feeds)} feeds) ==")
-        reflexiones_entries = fetch_substack_entries(reflexiones_feeds, args.hours)
+        reflexiones_entries = fetch_substack_entries(reflexiones_feeds, args.hours, now=now)
         print(f"  {len(reflexiones_entries)} fuentes con publicación nueva en las últimas {args.hours}h")
 
     if not folder_entries and not reflexiones_entries:
@@ -456,7 +457,7 @@ def main():
     episode_title = f"{now.day} de {rf.MESES_ES[now.month - 1]} — EDICIÓN SUBSTACK"
     episode_description = meta.get("descripcion", "Resumen de las publicaciones de Substack de la semana.")
 
-    (transcripts_dir / f"{date_str}_substack.txt").write_text(guion_texto, encoding="utf-8")
+    rf.escribir_texto_atomico(transcripts_dir / f"{date_str}_substack.txt", guion_texto)
 
     # --- Voz ---
     print("Generando audio con Fish Audio...")
@@ -467,7 +468,8 @@ def main():
         safe_tag = _slug(tag)
         raw_path = tmp_dir / f"{safe_tag}_{idx}_raw.mp3"
         norm_path = tmp_dir / f"{safe_tag}_{idx}.mp3"
-        _tts_con_reintentos(text, raw_path, fish_key, args.fish_model, voice_ids[voz], tag)
+        rf.text_to_speech_fish_con_reintentos(text, raw_path, fish_key, model=args.fish_model,
+                                              reference_id=voice_ids[voz], etiqueta=tag)
         rf.normalize_voice_audio(raw_path, norm_path)
         return norm_path
 
@@ -504,18 +506,14 @@ def main():
     pause_ms = MUSIC_PAUSE_SEC * 1000
     cabecera_dur = rf.get_duration_seconds(cabecera_path) * 1000
     bienvenida_dur = rf.get_duration_seconds(bienvenida_path) * 1000
-    intro_end = bienvenida_dur + pause_ms + cabecera_dur
-
-    chapters = [{"title": "Introducción", "start_ms": 0.0, "end_ms": intro_end}]
-    cursor_ms = intro_end
-    for folder_name in ordered_sections_present:
-        cursor_ms += pause_ms
-        dur = rf.get_duration_seconds(section_merged_paths[folder_name]) * 1000
-        chapters.append({"title": folder_name, "start_ms": cursor_ms, "end_ms": cursor_ms + dur})
-        cursor_ms += dur
-    cursor_ms += pause_ms
-    cierre_dur = rf.get_duration_seconds(cierre_path) * 1000
-    chapters.append({"title": "Cierre", "start_ms": cursor_ms, "end_ms": cursor_ms + cierre_dur})
+    chapters = compute_chapters_substack(
+        bienvenida_dur,
+        cabecera_dur,
+        [(folder_name, rf.get_duration_seconds(section_merged_paths[folder_name]) * 1000)
+         for folder_name in ordered_sections_present],
+        rf.get_duration_seconds(cierre_path) * 1000,
+        pause_ms,
+    )
 
     rf.write_chapters(final_mp3, chapters)
 
@@ -533,7 +531,7 @@ def main():
         "chapters": [{"title": c["title"], "start_ms": int(c["start_ms"])} for c in chapters],
         "image_url": episode_image_url,
     })
-    episodes_path.write_text(json.dumps(episodes, indent=2, ensure_ascii=False), encoding="utf-8")
+    rf.escribir_texto_atomico(episodes_path, json.dumps(episodes, indent=2, ensure_ascii=False))
     print(f"\nListo. Edición Substack generada: {final_mp3.name} ({duration_seconds/60:.1f} min)")
 
 
