@@ -38,6 +38,7 @@ Variables de entorno opcionales:
 
 import argparse
 import functools
+import html
 import json
 import math
 import os
@@ -46,6 +47,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 import uuid
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -501,9 +503,101 @@ USER_AGENT_RSS = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 
                    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 
-def strip_html(text: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", text or "")
+def strip_html(text: str, parrafos: bool = False) -> str:
+    """Limpia HTML de los feeds y desescapa entidades.
+
+    Con `parrafos=True` conserva saltos de línea entre bloques (útil para
+    artículos largos de Substack); por defecto devuelve una sola línea apta
+    para resúmenes y efemérides.
+    """
+    text = text or ""
+    # Scripts, estilos y comentarios no son contenido informativo.
+    text = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1>", " ", text)
+    text = re.sub(r"(?s)<!--.*?-->", " ", text)
+    if parrafos:
+        text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+        text = re.sub(r"(?i)</(p|div|li|h[1-6]|blockquote|section|article)\s*>", "\n", text)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = html.unescape(text).replace("\xa0", " ")
+        lineas = [re.sub(r"\s+", " ", linea).strip() for linea in text.splitlines()]
+        return "\n".join(linea for linea in lineas if linea)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text).replace("\xa0", " ")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def recortar_texto_a_frase(texto: str, max_chars: int) -> str:
+    """Recorta material de entrada sin partir una palabra a medias.
+
+    Prefiere el último final de frase dentro del límite; si no hay ninguno
+    razonablemente cerca, corta por el último espacio y marca la elipsis.
+    """
+    texto = (texto or "").strip()
+    if len(texto) <= max_chars:
+        return texto
+    recorte = texto[:max_chars]
+    finales = [m.end() for m in re.finditer(r"[.!?…](?=\s|$)", recorte)]
+    if finales and finales[-1] >= int(max_chars * 0.4):
+        return recorte[:finales[-1]].strip()
+    if " " in recorte:
+        recorte = recorte[:recorte.rfind(" ")]
+    return recorte.rstrip(" ,;:-") + "…"
+
+
+def _texto_entrada(entry, max_chars: int, parrafos: bool = False) -> str:
+    """Texto de una entrada de feed: summary o content, limpio y recortado.
+
+    Se usa el content si el summary falta o es demasiado escueto; en el
+    resto de casos manda el summary, que suele venir ya curado por el feed.
+    """
+    summary = strip_html(getattr(entry, "summary", "") or getattr(entry, "description", ""),
+                         parrafos=parrafos)
+    content = ""
+    for bloque in (getattr(entry, "content", None) or []):
+        valor = bloque.get("value", "") if isinstance(bloque, dict) else getattr(bloque, "value", "")
+        if valor:
+            content = strip_html(valor, parrafos=parrafos)
+            break
+    if not summary:
+        elegido = content
+    elif content and len(summary) < 200 and len(content) > len(summary):
+        elegido = content
+    else:
+        elegido = summary
+    return recortar_texto_a_frase(elegido, max_chars)
+
+
+def _clave_titulo(titulo: str) -> str:
+    """Título normalizado para detectar duplicados entre feeds."""
+    texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", texto).strip()
+
+
+def deduplicar_entradas(entries: list) -> list:
+    """Descarta entradas repetidas por enlace o por título normalizado.
+
+    Se conserva la primera aparición (las entradas llegan ordenadas de más
+    reciente a más antigua).
+    """
+    vistas_url = set()
+    vistas_titulo = set()
+    salida = []
+    duplicadas = 0
+    for entry in entries:
+        url = (entry.get("link") or "").strip().lower().split("#", 1)[0].rstrip("/")
+        titulo = _clave_titulo(entry.get("title", ""))
+        if (url and url in vistas_url) or (titulo and titulo in vistas_titulo):
+            duplicadas += 1
+            continue
+        if url:
+            vistas_url.add(url)
+        if titulo:
+            vistas_titulo.add(titulo)
+        salida.append(entry)
+    if duplicadas:
+        print(f"  [info] {duplicadas} entradas duplicadas descartadas")
+    return salida
 
 
 _thread_local = threading.local()
@@ -582,14 +676,15 @@ def fetch_recent_entries(feeds: list, hours: int, max_entries: int = 40,
             if published and published < cutoff:
                 continue
 
-            summary = strip_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
             entries.append({
                 "feed": aplicar_pronunciaciones(feed_title),
-                "title": entry.get("title", "Sin título"),
-                "summary": summary[:600],
+                "title": strip_html(entry.get("title", "") or "Sin título"),
+                "summary": _texto_entrada(entry, max_chars=600),
+                "link": entry.get("link", "") or "",
                 "published": published,
             })
     entries.sort(key=lambda e: e["published"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    entries = deduplicar_entradas(entries)
     # Se recorta solo para no reventar el tamaño del prompt; la SELECCIÓN de
     # cuáles importan de verdad la hace Gemini, no este corte por fecha.
     return entries[:max_entries]
@@ -663,8 +758,9 @@ def fetch_audiencia_dos30(now: datetime):
 
     return {
         "feed": "Dos30 (AUDIENCIAS DE AYER)",
-        "title": titulo,
-        "summary": strip_html(getattr(ultima, "summary", "") or getattr(ultima, "description", ""))[:600],
+        "title": strip_html(titulo),
+        "summary": _texto_entrada(ultima, max_chars=600),
+        "link": ultima.get("link", "") or "",
         "published": pub,
     }
 
@@ -823,7 +919,11 @@ CIFRAS Y SÍMBOLOS
 
 VERACIDAD
 - Solo afirmas aquello que aparezca de forma explícita en los datos que te llegan en cada encargo.
-- Cuando un dato no está en esos materiales, lo omites y continúas con el resto: prefieres contar menos cosas que rellenar un hueco."""
+- Cuando un dato no está en esos materiales, lo omites y continúas con el resto: prefieres contar menos cosas que rellenar un hueco.
+- No deduzcas causas, consecuencias, comparaciones ni relaciones entre noticias que la fuente no diga explícitamente.
+- Si el material presenta algo como rumor, filtración, previsión o acusación no confirmada, no lo presentes como hecho: usa "según", "apunta", "podría" o la fórmula con la que lo matice la fuente.
+- No uses adjetivos interpretativos o sensacionalistas ("trágico", "arrasó", "conmovió profundamente" y similares) salvo que aparezcan en el material; cuenta el hecho con un tono neutro.
+- No atribuyas declaraciones ni intenciones que no aparezcan recogidas en el material."""
 
 SYSTEM_META = """Eres el editor de un podcast diario de noticias en español de España.
 
@@ -885,7 +985,10 @@ Escribe la introducción hablada del episodio de hoy.
 Responde solo con el texto de la introducción."""
     text, _ = generate_script(client, claude_client, prompt, system_instruction=SYSTEM_LOCUTOR,
                               max_output_tokens=400)
+    text = limpiar_texto_guion(text)
     text = recortar_a_frase_completa(text)
+    registrar_avisos_linter(
+        validar_texto_guion(text, permitir_saludo=True), "introducción")
     return normalize_for_tts(text)
 
 
@@ -915,6 +1018,142 @@ def recortar_a_frase_completa(texto: str) -> str:
     if len(texto) - ultimo <= 2:
         return texto
     return texto[:ultimo].strip()
+
+
+_CONECTORES_REPETIBLES = (
+    "cambiando de tercio", "en la misma línea", "por otro lado",
+    "en otro orden de cosas", "para terminar", "por su parte",
+    "siguiendo con", "en cuanto a", "en relación con",
+)
+_ABREVIATURAS = {
+    "etc", "sr", "sra", "srta", "dr", "dra", "ud", "uds", "num", "núm",
+    "art", "avda", "av", "vs", "p", "ej", "cc", "aa", "sl", "sa",
+}
+
+
+def contar_palabras(texto: str) -> int:
+    return len(re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+", texto or ""))
+
+
+def _token_antes(texto: str, pos: int) -> str:
+    encontrado = re.search(r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ.]+)$", texto[:pos])
+    return encontrado.group(1) if encontrado else ""
+
+
+def _es_token_abreviado(token: str) -> bool:
+    if token.lower().strip(".") in _ABREVIATURAS:
+        return True
+    if "." in token and token.replace(".", "").isupper():
+        return True
+    return len(token) > 1 and token.isupper()
+
+
+def contar_frases(texto: str) -> int:
+    """Cuenta frases terminadas, ignorando abreviaturas y siglas."""
+    texto = (texto or "").strip()
+    if not texto:
+        return 0
+    finales = [
+        m.end() for m in re.finditer(r"[.!?…]+(?=\s|$)", texto)
+        if not _es_token_abreviado(_token_antes(texto, m.start()))
+    ]
+    if not finales:
+        return 1
+    frases = len(finales)
+    if texto[finales[-1]:].strip():
+        frases += 1
+    return frases
+
+
+def _capitalizar_tras_puntuacion(texto: str) -> str:
+    def reemplazo(m):
+        signo, espacio, letra = m.groups()
+        token = _token_antes(texto, m.start())
+        es_abreviatura = token.lower().strip(".") in _ABREVIATURAS
+        es_siglas = (
+            ("." in token and token.replace(".", "").isupper())
+            or (len(token) > 1 and token.isupper())
+        )
+        if es_siglas:
+            return signo + espacio + letra
+        if es_abreviatura:
+            return signo + (espacio or " ") + letra
+        if letra.islower():
+            letra = letra.upper()
+        return signo + " " + letra
+
+    return re.sub(r"([.!?…]+)(\s*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])", reemplazo, texto)
+
+
+def limpiar_texto_guion(texto: str) -> str:
+    """Limpieza determinista y barata del texto antes de pasarlo al TTS.
+
+    No corrige contenido ni llama al modelo: quita markdown, enlaces, URLs y
+    emojis, normaliza espacios y arregla mayúsculas y puntuación mecánicas.
+    """
+    texto = texto or ""
+    texto = re.sub(r"!?\[([^\]]*)\]\([^)]+\)", r"\1", texto)
+    texto = re.sub(r"(?i)\b(?:https?://|www\.)\S+", "", texto)
+    texto = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", texto)
+    texto = re.sub(r"(?m)^\s{0,3}(?:[-*+•]|\d+[.)])\s+", "", texto)
+    texto = re.sub(r"[*`]+", "", texto)
+    texto = re.sub(r"__([^_]+)__", r"\1", texto)
+    texto = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", texto)
+    texto = re.sub(r"\s+", " ", texto).strip()
+    texto = re.sub(r"\s+([,.;:!?…])", r"\1", texto)
+    texto = re.sub(r"([,;:])([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])", r"\1 \2", texto)
+    texto = _capitalizar_tras_puntuacion(texto)
+    if texto and texto[0].islower():
+        texto = texto[0].upper() + texto[1:]
+    return texto.strip()
+
+
+def validar_texto_guion(texto: str, word_budget: int = None,
+                        permitir_saludo: bool = False,
+                        permitir_despedida: bool = False) -> list:
+    """Devuelve avisos de formato/estilo; nunca bloquea ni reescribe."""
+    avisos = []
+    texto = (texto or "").strip()
+    if not texto:
+        return ["texto vacío"]
+    if re.search(r"(\*\*|__|`|\n\s*#|^\s*[-*+•]\s)", texto, re.M):
+        avisos.append("restos de markdown")
+    if re.search(r"(?i)https?://|www\.", texto):
+        avisos.append("URL en el texto")
+    if not permitir_saludo and re.match(
+            r"(?i)(hola|buenos días|buenas tardes|buenas noches|bienvenid[oa]s?)\b", texto):
+        avisos.append("empieza con saludo")
+    if not permitir_despedida and re.search(
+            r"(?i)(que tengas (un )?(buen|gran) (día|tarde|noche)|nos vemos|"
+            r"hasta luego|hasta mañana|hasta pronto|un saludo)\s*[.!?…]*$", texto):
+        avisos.append("termina con despedida")
+    minuscula = texto.lower()
+    for conector in _CONECTORES_REPETIBLES:
+        veces = len(re.findall(re.escape(conector), minuscula))
+        if veces > 1:
+            avisos.append(f"conector repetido '{conector}' ({veces} veces)")
+    if re.search(r"\s+[,.;:!?…]", texto):
+        avisos.append("espacio antes de puntuación")
+    if re.search(r"[.!?…][a-záéíóúüñ]", texto):
+        avisos.append("falta espacio tras puntuación")
+    if re.search(r"[,;:][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]", texto):
+        avisos.append("falta espacio tras coma o dos puntos")
+    if texto[0].islower():
+        avisos.append("empieza en minúscula")
+    if not re.search(r"[.!?…][\"'»”)]*$", texto):
+        avisos.append("no termina en frase completa")
+    if word_budget:
+        palabras = contar_palabras(texto)
+        if palabras < int(word_budget * 0.5):
+            avisos.append(f"corto: {palabras} palabras para ~{word_budget}")
+        elif palabras > int(word_budget * 1.4):
+            avisos.append(f"largo: {palabras} palabras para ~{word_budget}")
+    return avisos
+
+
+def registrar_avisos_linter(avisos: list, etiqueta: str):
+    if avisos:
+        print(f"  [aviso] linter '{etiqueta}': " + "; ".join(avisos))
 
 
 # Muestra de tono y formato. Gemini aprende más de un ejemplo que de otra
@@ -968,10 +1207,13 @@ Responde solo con el texto del segmento."""
         system_instruction=SYSTEM_LOCUTOR,
         max_output_tokens=_tope_tokens(250),
     )
+    text = limpiar_texto_guion(text)
     text_recortado = recortar_a_frase_completa(text)
     if text_recortado != text:
         motivo = "se quedó sin espacio de tokens" if truncated else "terminó a media frase"
         print(f"  [aviso] el resumen de Dos30 {motivo}, se recorta a la última frase completa")
+    registrar_avisos_linter(
+        validar_texto_guion(text_recortado, word_budget=250), "Dos30")
     return normalize_for_tts(text_recortado)
 
 
@@ -1039,6 +1281,8 @@ SELECCIÓN
   más le importen al oyente por relevancia, no por ser las más recientes.
 - Descarta sin miramientos lo menor, lo repetido y lo de relleno: el resto de
   artículos se quedan fuera y no pasa nada.
+- Si dos artículos cuentan la misma noticia, cuéntala una sola vez y cita
+  ambas fuentes; no la repitas como si fueran dos asuntos distintos.
 - Agrupa los temas relacionados y enlázalos entre sí, de forma que el segmento
   se escuche como un relato y no como una lista leída una por una.
 - Los enlaces entre noticias ("siguiendo en España", "en la misma línea",
@@ -1047,6 +1291,10 @@ SELECCIÓN
   otro enlace de lugar o tema. Si dos noticias seguidas no comparten ese
   hilo, engánchalas con una transición neutra o cambia de frase, pero nunca
   con un enlace que contradiga el contenido real.
+- No uses conectores que impliquen causa, consecuencia, oposición o
+  comparación ("a pesar de", "lo que supone", "en una línea muy cercana" y
+  similares) si la fuente no establece esa relación; ante la duda, usa una
+  transición neutra ("En otro orden", "Por su parte", "Cambiando de tema").
 - Varía los conectores entre noticias: no repitas la misma fórmula
   ("cambiando de tercio" u otra) más de una vez dentro de este segmento.
 - Cuando varias noticias hablen de personas (artistas, famosos, deportistas),
@@ -1090,12 +1338,16 @@ Responde solo con el texto del segmento."""
     # marca `truncated`: esa marca puede no llegar aunque el texto quede
     # incompleto, y recortar_a_frase_completa() es un no-op sobre un texto
     # que ya termina bien, así que no hay coste en aplicarlo siempre.
+    text = limpiar_texto_guion(text)
     text_recortado = recortar_a_frase_completa(text)
     if text_recortado != text:
         motivo = "se quedó sin espacio de tokens" if truncated else "terminó a media frase"
         print(f"  [aviso] el segmento '{folder_name}' {motivo}, se recorta a la última frase completa")
-    text = text_recortado
-    return normalize_for_tts(text)
+    registrar_avisos_linter(
+        validar_texto_guion(text_recortado, word_budget=word_budget),
+        f"segmento '{folder_name}'",
+    )
+    return normalize_for_tts(text_recortado)
 
 
 # Contrato de la respuesta: con la salida estructurada nativa el JSON llega
@@ -1118,6 +1370,34 @@ if types is not None:
     )
 else:
     ESQUEMA_META = None
+
+
+def validar_meta_episodio(data):
+    """Valida titular y descripción; devuelve (meta, lista_de_errores)."""
+    errores = []
+    if not isinstance(data, dict):
+        return {}, ["la respuesta no es un objeto JSON"]
+    resultado = {}
+    for campo in ("titular", "descripcion"):
+        valor = data.get(campo)
+        if not isinstance(valor, str) or not valor.strip():
+            errores.append(f"{campo} ausente o vacío")
+            continue
+        if re.search(r"(\*\*|__|`|^\s*[-*+•]\s|https?://|www\.)", valor, re.M | re.I):
+            errores.append(f"{campo} contiene markdown o URL")
+            continue
+        resultado[campo] = limpiar_texto_guion(valor)
+    if "titular" in resultado:
+        palabras = contar_palabras(resultado["titular"])
+        if not 6 <= palabras <= 10:
+            errores.append(f"titular con {palabras} palabras (se esperaban 6-10)")
+    if "descripcion" in resultado:
+        frases = contar_frases(resultado["descripcion"])
+        if frases == 0 or frases > 3:
+            errores.append(f"descripción con {frases} frases (máximo 3)")
+    if errores:
+        return {}, errores
+    return resultado, []
 
 
 def build_title_and_description(date_str: str, guion_final: str, client, claude_client=None) -> dict:
@@ -1149,9 +1429,10 @@ markdown, sin bloques de código) con esta forma exacta:
         raw, _ = generate_script(client, claude_client, prompt, system_instruction=SYSTEM_META,
                                  max_output_tokens=600, response_schema=ESQUEMA_META)
         data = json.loads(raw)
-        if not isinstance(data, dict) or not data.get("titular"):
-            raise ValueError("respuesta sin titular")
-        return data
+        meta, errores = validar_meta_episodio(data)
+        if errores:
+            raise ValueError("; ".join(errores))
+        return meta
     except Exception as e:
         # Antes este fallo degradaba en silencio; ahora al menos queda en el log.
         print(f"  [aviso] no se pudo generar título/descripción ({e}); se usa el texto por defecto")

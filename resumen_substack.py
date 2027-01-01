@@ -93,7 +93,10 @@ CONTENIDO
 - Resumes lo esencial de la publicación, destacas lo más interesante y añades una reflexión
   personal breve, siempre a partir de lo que dice el texto que se te entrega.
 - Solo afirmas aquello que aparezca de forma explícita en ese texto; si algo no está, no lo
-  inventas."""
+  inventas.
+- No deduzcas causas, consecuencias ni comparaciones que el texto no diga explícitamente.
+- Si el texto presenta algo como opinión, rumor o previsión, no lo presentes como un hecho
+  confirmado; y no uses adjetivos sensacionalistas que el texto no emplee."""
 
 
 # ---------- Substacks: última publicación por fuente, con autor y texto largo ----------
@@ -130,15 +133,19 @@ def _entrada_substack(entry, feed_title: str, published: datetime) -> dict:
     """Convierte una entrada de feedparser en el dict que usa el guion."""
     content_list = getattr(entry, "content", None)
     if content_list:
-        contenido = rf.strip_html(content_list[0].get("value", ""))
+        contenido = rf.strip_html(content_list[0].get("value", ""), parrafos=True)
     else:
-        contenido = rf.strip_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+        contenido = rf.strip_html(
+            getattr(entry, "summary", "") or getattr(entry, "description", ""),
+            parrafos=True,
+        )
     autor = entry.get("author") or None
     return {
         "feed": rf.aplicar_pronunciaciones(feed_title),
-        "title": entry.get("title", "Sin título"),
+        "title": rf.strip_html(entry.get("title", "") or "Sin título"),
         "author": rf.aplicar_pronunciaciones(autor) if autor else None,
-        "content": contenido[:4000],
+        "content": rf.recortar_texto_a_frase(contenido, 4000),
+        "link": entry.get("link", "") or "",
         "published": published,
     }
 
@@ -177,7 +184,7 @@ def fetch_substack_entries(feeds: list, hours: int, now: datetime = None) -> lis
             results.append(_entrada_substack(mejor_entry, feed_title, mejor_pub))
         else:
             print(f"  [info] sin publicaciones de {feed_title} en las últimas {hours}h")
-    return results
+    return rf.deduplicar_entradas(results)
 
 
 # ---------- Guiones ----------
@@ -197,7 +204,10 @@ las publicaciones de Substack de la semana.
 Responde solo con el texto de la bienvenida."""
     text, _ = rf.generate_script(client, claude_client, prompt, system_instruction=rf.SYSTEM_LOCUTOR,
                                   max_output_tokens=300)
+    text = rf.limpiar_texto_guion(text)
     text = rf.recortar_a_frase_completa(text)
+    rf.registrar_avisos_linter(
+        rf.validar_texto_guion(text, permitir_saludo=True), "bienvenida Substack")
     return rf.normalize_for_tts(text)
 
 
@@ -220,7 +230,10 @@ Responde solo con el texto del comentario."""
     try:
         text, _ = rf.generate_script(client, claude_client, prompt, system_instruction=SYSTEM_REFLEXION,
                                       max_output_tokens=700)
+        text = rf.limpiar_texto_guion(text)
         text = rf.recortar_a_frase_completa(text)
+        rf.registrar_avisos_linter(
+            rf.validar_texto_guion(text), f"reflexión '{source_name}'")
         text = rf.normalize_for_tts(text)
         if not text.strip():
             raise ValueError("respuesta vacía")

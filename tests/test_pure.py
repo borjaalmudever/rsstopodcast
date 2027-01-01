@@ -3,6 +3,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -183,3 +184,86 @@ def test_escribir_texto_atomico(tmp_path):
 def test_fetch_recent_entries_sin_feeds():
     assert rf.fetch_recent_entries([], 24) == []
     assert rs.fetch_substack_entries([], 168) == []
+
+
+# ---------- Material de entrada ----------
+
+def test_strip_html_desescapa_y_quita_scripts():
+    html = "<p>Hola &amp; adi&oacute;s</p><script>alert(1)</script><p>Dos&nbsp;l&iacute;nea</p>"
+    assert rf.strip_html(html) == "Hola & adiós Dos línea"
+    assert rf.strip_html(html, parrafos=True) == "Hola & adiós\nDos línea"
+
+
+@pytest.mark.parametrize("texto, max_chars, esperado", [
+    ("Uno. Dos.", 20, "Uno. Dos."),
+    ("Primera frase. Segunda frase muy larga", 20, "Primera frase."),
+    ("palabra1 palabra2 palabra3", 15, "palabra1…"),
+])
+def test_recortar_texto_a_frase(texto, max_chars, esperado):
+    assert rf.recortar_texto_a_frase(texto, max_chars) == esperado
+
+
+def test_texto_entrada_usa_content_si_summary_es_corto():
+    entry = SimpleNamespace(
+        summary="Corto.",
+        description="",
+        content=[{"value": "<p>Un contenido mucho más completo para el guion.</p>"}],
+    )
+    assert rf._texto_entrada(entry, 200) == "Un contenido mucho más completo para el guion."
+
+
+def test_deduplicar_entradas_por_url_y_titulo():
+    entries = [
+        {"title": "Una noticia", "link": "https://example.com/a#frag"},
+        {"title": "Otra cosa", "link": "https://example.com/a/"},
+        {"title": "Una noticia", "link": "https://otro.example/b"},
+        {"title": "Distinta", "link": "https://example.com/c"},
+    ]
+    assert [e["title"] for e in rf.deduplicar_entradas(entries)] == ["Una noticia", "Distinta"]
+
+
+# ---------- Linter determinista ----------
+
+def test_limpiar_texto_guion():
+    texto = "**Hola** ,esto es una prueba. en una línea con [enlace](https://x.com)."
+    assert rf.limpiar_texto_guion(texto) == "Hola, esto es una prueba. En una línea con enlace."
+
+
+def test_limpiar_texto_guion_respeta_abreviaturas():
+    texto = "El Sr. Pérez llegó. EE.UU. y la UE. etc. y más."
+    assert rf.limpiar_texto_guion(texto) == texto
+
+
+def test_validar_texto_guion():
+    avisos = rf.validar_texto_guion("Hola, esto es una prueba. Esto es otra cosa", word_budget=100)
+    assert "empieza con saludo" in avisos
+    assert "no termina en frase completa" in avisos
+    assert any(a.startswith("corto:") for a in avisos)
+    repetido = rf.validar_texto_guion("Por otro lado, uno. Por otro lado, dos.")
+    assert any("conector repetido" in a for a in repetido)
+    assert rf.validar_texto_guion("") == ["texto vacío"]
+
+
+# ---------- Metadatos del episodio ----------
+
+def test_validar_meta_episodio_valida():
+    meta, errores = rf.validar_meta_episodio({
+        "titular": "Resumen diario de noticias de hoy",
+        "descripcion": "Una frase. Dos frases. Tres frases.",
+    })
+    assert errores == []
+    assert meta["titular"] == "Resumen diario de noticias de hoy"
+
+
+@pytest.mark.parametrize("data, fragmento", [
+    ({"titular": "Corto", "descripcion": "Una frase."}, "titular con 1 palabras"),
+    ({"titular": "Resumen diario de noticias de hoy", "descripcion": "Uno. Dos. Tres. Cuatro."},
+     "4 frases"),
+    ({"titular": "Resumen diario de noticias de hoy"}, "descripcion ausente"),
+    ({"titular": "**Resumen** diario de noticias de hoy", "descripcion": "Una frase."},
+     "markdown"),
+])
+def test_validar_meta_episodio_rechaza(data, fragmento):
+    meta, errores = rf.validar_meta_episodio(data)
+    assert meta == {}
+    assert any(fragmento in e for e in errores)
