@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Thu, 31 Dec 2026 07:49:34 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:48:49 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>1 de enero — Fiasco en Atresmedia y adiós a grandes figuras</title>
+      <description>Atresmedia vivió un surrealista fiasco en directo durante las Campanadas con llamadas fallidas. Además, el cine despide a la guionista Caroline Thompson y a Louis Pérez, cofundador de Los Lobos. La asistencia a los cines en España creció un treinta y uno por ciento en dos mil veintiséis.</description>
+      <pubDate>Fri, 01 Jan 2027 07:46:43 +0000</pubDate>
+      <guid isPermaLink="false">770cb6b8-7c96-473a-b887-7fd3301cade5</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-01.mp3" length="5027514" type="audio/mpeg" />
+      <itunes:duration>00:06:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>31 de diciembre — La Uno lidera las audiencias anuales tras quince años</title>
       <description>La Uno de Televisión Española ha conseguido liderar las audiencias anuales por primera vez en quince años gracias al gran empuje del fútbol. Además, Antena tres se ha quedado en la segunda posición a una distancia muy corta consolidándose como la cadena privada líder.</description>

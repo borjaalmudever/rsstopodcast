@@ -5962,5 +5962,40 @@
         "start_ms": 428288
       }
     ]
+  },
+  {
+    "guid": "770cb6b8-7c96-473a-b887-7fd3301cade5",
+    "title": "1 de enero — Fiasco en Atresmedia y adiós a grandes figuras",
+    "description": "Atresmedia vivió un surrealista fiasco en directo durante las Campanadas con llamadas fallidas. Además, el cine despide a la guionista Caroline Thompson y a Louis Pérez, cofundador de Los Lobos. La asistencia a los cines en España creció un treinta y uno por ciento en dos mil veintiséis.",
+    "pub_date": "2027-01-01T07:46:43.365139+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-01.mp3",
+    "file_size": 5027514,
+    "duration_seconds": 418,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 21223
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 142264
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 257948
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 344369
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 411638
+      }
+    ]
   }
 ]
