@@ -73,7 +73,10 @@ except ImportError:
     anthropic = None
 
 try:
-    from mutagen.id3 import ID3, ID3NoHeaderError, CHAP, CTOC, TIT2, CTOCFlags
+    from mutagen.id3 import (
+        ID3, ID3NoHeaderError, CHAP, CTOC, TIT2, TPE1, TALB, TDRC, TCON,
+        COMM, CTOCFlags,
+    )
 except ImportError:
     ID3 = None
 
@@ -95,6 +98,21 @@ TRANSICIONES = [
 ]
 
 TZ_LOCAL = ZoneInfo("Europe/Madrid")
+
+PODCAST_TITLE = "Mis feeds al día"
+PODCAST_AUTHOR = "Borja Almudever"
+PODCAST_GENRE = "Podcast"
+
+# Calidad de salida: 128 kbps evita el techo de 96 kbps en un MP3 con voz y
+# música, y el master final aplica una última normalización a -16 LUFS.
+AUDIO_BITRATE = "128k"
+FINAL_MASTER_TP = -1.5
+FINAL_MASTER_LRA = 7
+
+# Un feed que llega corrupto o vacío puede recuperarse en un segundo intento
+# (respuestas transitorias del CDN, XML a medio servir, etc.).
+FEED_FETCH_RETRIES = 2
+FEED_RETRY_DELAY_SEC = 1.0
 
 
 def escribir_texto_atomico(path, texto: str, encoding: str = "utf-8"):
@@ -147,7 +165,13 @@ ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
 # thinking_config, y se recuerda para el resto de llamadas: evita repetir la
 # misma petición fallida (y su reintento) en cada una de las ~7 llamadas que
 # hace un episodio completo, ya que el modelo no cambia durante la ejecución.
-_thinking_config_soportado = True
+def _modelo_admite_thinking_config(modelo: str) -> bool:
+    """La serie Gemini 3 rechaza thinking_budget en la práctica; no enviarlo
+    evita un primer 400 garantizado en cada ejecución."""
+    return not (modelo or "").strip().lower().startswith("gemini-3")
+
+
+_thinking_config_soportado = _modelo_admite_thinking_config(GEMINI_MODEL)
 
 # En cuanto una llamada agota los reintentos de Gemini y cae a Claude, se da
 # por caído para el resto de la ejecución: una racha de 503 "high demand"
@@ -214,21 +238,19 @@ def _build_config(system_instruction, max_output_tokens, response_schema, sin_th
 
 
 def _extract_text(response) -> str:
-    """Saca el texto ignorando las partes de razonamiento, sin que un
-    candidato vacío haga saltar una excepción del SDK."""
-    try:
-        if response.text:
-            return response.text.strip()
-    except Exception:
-        pass
+    """Saca el texto ignorando las partes de razonamiento y las firmas de
+    Gemini. Se leen las partes directamente (en vez de response.text) para
+    no disparar el aviso del SDK por partes no textuales como
+    thought_signature."""
     trozos = []
-    for cand in (response.candidates or []):
+    for cand in (getattr(response, "candidates", None) or []):
         content = getattr(cand, "content", None)
         for part in (getattr(content, "parts", None) or []):
             if getattr(part, "thought", False):
                 continue
-            if getattr(part, "text", None):
-                trozos.append(part.text)
+            text = getattr(part, "text", None)
+            if text:
+                trozos.append(text)
     return "".join(trozos).strip()
 
 
@@ -632,7 +654,13 @@ def _parse_feed(url: str):
     timeout: un feed que no responde bloquearía todo el job."""
     resp = _sesion_http().get(url, headers={"User-Agent": USER_AGENT_RSS}, timeout=20)
     resp.raise_for_status()
-    return feedparser.parse(resp.content)
+    parsed = feedparser.parse(resp.content)
+    try:
+        parsed["_http_status"] = resp.status_code
+        parsed["_http_content_type"] = resp.headers.get("content-type", "")
+    except Exception:
+        pass
+    return parsed
 
 
 def _fecha_publicacion(entry):
@@ -643,12 +671,47 @@ def _fecha_publicacion(entry):
     return None
 
 
+def _detalle_feed(parsed) -> str:
+    """Resumen compacto para diagnosticar un feed vacío o mal parseado."""
+    if parsed is None:
+        return "sin respuesta parseable"
+    partes = [f"bozo={getattr(parsed, 'bozo', False)}"]
+    exc = getattr(parsed, "bozo_exception", None)
+    if exc:
+        partes.append(f"error={exc!r}")
+    get = getattr(parsed, "get", None)
+    if callable(get):
+        estado = get("_http_status")
+        ctype = get("_http_content_type")
+        if estado:
+            partes.append(f"http={estado}")
+        if ctype:
+            partes.append(f"content-type={ctype}")
+    return ", ".join(partes)
+
+
 def _leer_feed(feed_title: str, url: str):
-    """Descarga un feed sin lanzar: devuelve (feed_title, parsed, error)."""
-    try:
-        return feed_title, _parse_feed(url), None
-    except Exception as e:
-        return feed_title, None, e
+    """Descarga un feed sin lanzar: devuelve (feed_title, parsed, error).
+    Si el parseo llega corrupto y sin entradas, reintenta una vez."""
+    parsed = None
+    error = None
+    for intento in range(1, FEED_FETCH_RETRIES + 1):
+        try:
+            parsed = _parse_feed(url)
+            error = None
+        except Exception as e:
+            parsed = None
+            error = e
+
+        invalido = error is not None or (
+            bool(getattr(parsed, "bozo", False)) and not getattr(parsed, "entries", []))
+        if not invalido:
+            return feed_title, parsed, None
+        if intento < FEED_FETCH_RETRIES:
+            print(f"  [aviso] {feed_title}: feed inválido ({_detalle_feed(parsed) or error}); "
+                  f"reintento {intento}/{FEED_FETCH_RETRIES - 1} en {FEED_RETRY_DELAY_SEC:g}s")
+            time.sleep(FEED_RETRY_DELAY_SEC)
+    return feed_title, parsed, error
 
 
 def fetch_recent_entries(feeds: list, hours: int, max_entries: int = 40,
@@ -667,9 +730,9 @@ def fetch_recent_entries(feeds: list, hours: int, max_entries: int = 40,
             print(f"  [aviso] no se pudo leer {feed_title}: {error}")
             continue
         if not parsed.entries:
-            print(f"  [aviso] {feed_title}: 0 entradas (bozo={getattr(parsed, 'bozo', False)})")
+            print(f"  [aviso] {feed_title}: 0 entradas ({_detalle_feed(parsed)})")
         elif getattr(parsed, "bozo", False):
-            print(f"  [aviso] {feed_title}: feed con avisos de parseo (bozo={parsed.bozo})")
+            print(f"  [aviso] {feed_title}: feed con avisos de parseo ({_detalle_feed(parsed)})")
 
         for entry in parsed.entries:
             published = _fecha_publicacion(entry)
@@ -1512,7 +1575,7 @@ def _loudnorm_pass(in_path: Path, out_path: Path, target_lufs: float, true_peak:
     ya se ajusta a oído, número a número, tras cada episodio real."""
     cmd = ["ffmpeg", "-y", "-i", str(in_path), "-af",
            f"loudnorm=I={target_lufs}:TP={true_peak}:LRA=7",
-           "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
+           "-c:a", "libmp3lame", "-b:a", AUDIO_BITRATE, str(out_path)]
     ejecutar_comando(cmd)
 
 
@@ -1531,7 +1594,7 @@ def normalize_jingle_audio(in_path: Path, out_path: Path):
     _loudnorm_pass(in_path, out_path, MUSIC_REF_LUFS, true_peak=-2.0)
 
 
-def concatenate_segments(segment_paths: list, out_path: Path):
+def concatenate_segments(segment_paths: list, out_path: Path, master_lufs: float = None):
     inputs = []
     for p in segment_paths:
         inputs += ["-i", str(p)]
@@ -1544,9 +1607,17 @@ def concatenate_segments(segment_paths: list, out_path: Path):
         f"[{i}:a:0]aformat=sample_rates=44100:channel_layouts=stereo[a{i}];" for i in range(n)
     )
     concat_inputs = "".join(f"[a{i}]" for i in range(n))
-    filter_complex = normalize + f"{concat_inputs}concat=n={n}:v=0:a=1[out]"
+    filter_complex = normalize + f"{concat_inputs}concat=n={n}:v=0:a=1"
+    if master_lufs is not None:
+        # Última pasada sobre el episodio ya completo: compensa la deriva de
+        # las normalizaciones por tramo y garantiza el suelo de volumen final.
+        filter_complex += (
+            f",loudnorm=I={master_lufs}:TP={FINAL_MASTER_TP}:LRA={FINAL_MASTER_LRA}"
+        )
+    filter_complex += "[out]"
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", filter_complex,
-           "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
+           "-map", "[out]", "-ar", "44100",
+           "-c:a", "libmp3lame", "-b:a", AUDIO_BITRATE, str(out_path)]
     ejecutar_comando(cmd)
 
 
@@ -1609,7 +1680,7 @@ def mix_section_audio(voice_path: Path, music_path: Path, out_path: Path):
         "-i", str(music_path),
         "-filter_complex", filter_complex,
         "-map", "[out]", "-t", str(total_len),
-        "-c:a", "libmp3lame", "-b:a", "96k", str(out_path),
+        "-c:a", "libmp3lame", "-b:a", AUDIO_BITRATE, str(out_path),
     ]
     ejecutar_comando(cmd)
 
@@ -1639,11 +1710,11 @@ def crossfade_chain(paths: list, out_path: Path, crossfade_sec: float = MUSIC_CR
         filter_complex = ";".join(fmt_parts + xfade_parts)
 
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", filter_complex,
-           "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "96k", str(out_path)]
+           "-map", "[out]", "-c:a", "libmp3lame", "-b:a", AUDIO_BITRATE, str(out_path)]
     ejecutar_comando(cmd)
 
 
-def write_chapters(mp3_path: Path, chapters: list):
+def write_chapters(mp3_path: Path, chapters: list, metadata: dict = None):
     """chapters: lista de dicts {title, start_ms, end_ms}"""
     if ID3 is None:
         print("  [aviso] mutagen no disponible, se omiten los capítulos")
@@ -1671,6 +1742,23 @@ def write_chapters(mp3_path: Path, chapters: list):
         child_element_ids=child_ids,
         sub_frames=[TIT2(text=["Capítulos"])],
     ))
+    if metadata:
+        # Ficha del episodio en el propio MP3: muchos reproductores y
+        # cargadores muestran estos campos sin leer el feed.
+        campos = [
+            ("title", TIT2),
+            ("artist", TPE1),
+            ("album", TALB),
+            ("date", TDRC),
+            ("genre", TCON),
+        ]
+        for clave, frame_cls in campos:
+            valor = metadata.get(clave)
+            if valor:
+                tags.add(frame_cls(encoding=3, text=[str(valor)]))
+        descripcion = metadata.get("description")
+        if descripcion:
+            tags.add(COMM(encoding=3, lang="spa", desc="", text=[str(descripcion)]))
     tags.save(str(mp3_path), v2_version=3)
 
 
@@ -1917,7 +2005,7 @@ def main():
     crossfade_chain(chain_paths, body_path)
 
     final_mp3 = audio_dir / f"episodio_{date_str}.mp3"
-    concatenate_segments([intro_path, body_path], final_mp3)
+    concatenate_segments([intro_path, body_path], final_mp3, master_lufs=VOICE_REF_LUFS)
 
     # --- Capítulos ---
     # Dentro del tramo con crossfade, cada unión se solapa MUSIC_CROSSFADE_SEC
@@ -1937,7 +2025,14 @@ def main():
         crossfade_ms,
     )
 
-    write_chapters(final_mp3, chapters)
+    write_chapters(final_mp3, chapters, metadata={
+        "title": episode_title,
+        "artist": PODCAST_AUTHOR,
+        "album": PODCAST_TITLE,
+        "date": date_str,
+        "genre": PODCAST_GENRE,
+        "description": episode_description,
+    })
 
     duration_seconds = get_duration_seconds(final_mp3)
     file_size = final_mp3.stat().st_size

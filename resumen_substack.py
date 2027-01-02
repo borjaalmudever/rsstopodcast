@@ -262,7 +262,7 @@ def _silencio(duracion_sec: float, tmp_dir: str) -> Path:
     """Genera una sola vez por duración el fichero de silencio y devuelve su ruta."""
     ruta = Path(tmp_dir) / f"_silencio_{str(duracion_sec).replace('.', '_')}.mp3"
     cmd = ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-           "-t", str(duracion_sec), "-c:a", "libmp3lame", "-b:a", "96k", str(ruta)]
+           "-t", str(duracion_sec), "-c:a", "libmp3lame", "-b:a", rf.AUDIO_BITRATE, str(ruta)]
     rf.ejecutar_comando(cmd)
     return ruta
 
@@ -536,7 +536,14 @@ def main():
         pause_ms,
     )
 
-    rf.write_chapters(final_mp3, chapters)
+    rf.write_chapters(final_mp3, chapters, metadata={
+        "title": episode_title,
+        "artist": rf.PODCAST_AUTHOR,
+        "album": rf.PODCAST_TITLE,
+        "date": date_str,
+        "genre": rf.PODCAST_GENRE,
+        "description": episode_description,
+    })
 
     duration_seconds = rf.get_duration_seconds(final_mp3)
     file_size = final_mp3.stat().st_size

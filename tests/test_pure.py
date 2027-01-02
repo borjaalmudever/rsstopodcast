@@ -103,6 +103,81 @@ def test_opml_cultura_pop_usa_nombres_visibles_simples():
     assert "Billboard Music" not in nombres
 
 
+def test_extract_text_no_usa_response_text_y_ignora_partes_no_texto():
+    accesos = []
+
+    class Respuesta:
+        @property
+        def text(self):
+            accesos.append(True)
+            return "texto equivocado"
+
+    parte_razonamiento = SimpleNamespace(thought=True, text="no debe salir")
+    parte_firma = SimpleNamespace(thought_signature=b"firma")
+    parte_texto_1 = SimpleNamespace(text="Hola")
+    parte_texto_2 = SimpleNamespace(text=" mundo")
+    Respuesta.candidates = [
+        SimpleNamespace(content=SimpleNamespace(parts=[
+            parte_razonamiento, parte_firma, parte_texto_1, parte_texto_2,
+        ]))
+    ]
+
+    assert rf._extract_text(Respuesta()) == "Hola mundo"
+    assert accesos == []
+
+
+@pytest.mark.parametrize("modelo, esperado", [
+    ("gemini-3.5-flash-lite", False),
+    ("gemini-3-pro", False),
+    ("gemini-2.5-flash", True),
+])
+def test_modelo_admite_thinking_config(modelo, esperado):
+    assert rf._modelo_admite_thinking_config(modelo) is esperado
+
+
+def test_concatenate_segments_masteriza_final_a_16_lufs_y_128k(monkeypatch):
+    capturado = {}
+    monkeypatch.setattr(rf, "ejecutar_comando",
+                        lambda cmd: capturado.setdefault("cmd", cmd))
+
+    rf.concatenate_segments(
+        [Path("intro.mp3"), Path("cuerpo.mp3")],
+        Path("final.mp3"),
+        master_lufs=rf.VOICE_REF_LUFS,
+    )
+
+    cmd = " ".join(map(str, capturado["cmd"]))
+    assert "loudnorm=I=-16.0:TP=-1.5:LRA=7" in cmd
+    assert "-b:a 128k" in cmd
+    assert "-ar 44100" in cmd
+
+
+def test_write_chapters_escribe_metadatos_del_episodio(tmp_path):
+    from mutagen.id3 import ID3
+
+    mp3 = tmp_path / "episodio.mp3"
+    mp3.write_bytes(b"")
+    rf.write_chapters(mp3, [{"title": "Introducción", "start_ms": 0, "end_ms": 1000}],
+                      metadata={
+                          "title": "Episodio de prueba",
+                          "artist": "Borja Almudever",
+                          "album": "Mis feeds al día",
+                          "date": "2027-01-02",
+                          "genre": "Podcast",
+                          "description": "Una descripción breve.",
+                      })
+
+    tags = ID3(str(mp3))
+    assert str(tags["TIT2"]) == "Episodio de prueba"
+    assert str(tags["TPE1"]) == "Borja Almudever"
+    assert str(tags["TALB"]) == "Mis feeds al día"
+    assert str(tags["TDRC"]) == "2027-01-02"
+    assert str(tags["TCON"]) == "Podcast"
+    assert str(tags["COMM::spa"]) == "Una descripción breve."
+    assert any(frame.FrameID == "CHAP" for frame in tags.values())
+    assert any(frame.FrameID == "CTOC" for frame in tags.values())
+
+
 # ---------- Capítulos ----------
 
 def test_compute_chapters_diario():
@@ -193,6 +268,46 @@ def test_escribir_texto_atomico(tmp_path):
 def test_fetch_recent_entries_sin_feeds():
     assert rf.fetch_recent_entries([], 24) == []
     assert rs.fetch_substack_entries([], 168) == []
+
+
+def test_leer_feed_reintenta_feed_bozo_sin_entradas(monkeypatch):
+    malo = SimpleNamespace(bozo=True, entries=[], bozo_exception=ValueError("xml roto"))
+    bueno = SimpleNamespace(bozo=False, entries=[{"title": "ok"}])
+    llamadas = []
+
+    def fake_parse(url):
+        llamadas.append(url)
+        return malo if len(llamadas) == 1 else bueno
+
+    esperas = []
+    monkeypatch.setattr(rf, "_parse_feed", fake_parse)
+    monkeypatch.setattr(rf.time, "sleep", lambda segundos: esperas.append(segundos))
+
+    titulo, parsed, error = rf._leer_feed("Fuente", "https://example.com/feed")
+
+    assert titulo == "Fuente"
+    assert parsed is bueno
+    assert error is None
+    assert len(llamadas) == 2
+    assert esperas == [rf.FEED_RETRY_DELAY_SEC]
+
+
+def test_leer_feed_no_reintenta_si_el_feed_tiene_entradas(monkeypatch):
+    valido = SimpleNamespace(bozo=False, entries=[{"title": "ok"}])
+    llamadas = []
+
+    def fake_parse(url):
+        llamadas.append(url)
+        return valido
+
+    monkeypatch.setattr(rf, "_parse_feed", fake_parse)
+    monkeypatch.setattr(rf.time, "sleep", lambda _: pytest.fail("no debería esperar"))
+
+    _, parsed, error = rf._leer_feed("Fuente", "https://example.com/feed")
+
+    assert parsed is valido
+    assert error is None
+    assert len(llamadas) == 1
 
 
 # ---------- Material de entrada ----------
