@@ -5997,5 +5997,40 @@
         "start_ms": 411638
       }
     ]
+  },
+  {
+    "guid": "f8eb209a-65af-4a97-b395-4e2a544d32e7",
+    "title": "2 de enero — Antena tres lidera las Campanadas y audiencias de televisión",
+    "description": "La uno arrasa en audiencias de televisión mientras Antena tres gana el liderazgo en las Campanadas. Además, Apple rompe una tradición en dos mil veintiséis y Taylor Swift da la bienvenida al nuevo año con un mensaje optimista.",
+    "pub_date": "2027-01-02T07:46:40.157876+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-02.mp3",
+    "file_size": 5801302,
+    "duration_seconds": 482,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 19551
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 141634
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 251960
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 372239
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 476055
+      }
+    ]
   }
 ]

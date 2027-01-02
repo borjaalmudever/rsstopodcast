@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Fri, 01 Jan 2027 07:48:49 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:49:03 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>2 de enero — Antena tres lidera las Campanadas y audiencias de televisión</title>
+      <description>La uno arrasa en audiencias de televisión mientras Antena tres gana el liderazgo en las Campanadas. Además, Apple rompe una tradición en dos mil veintiséis y Taylor Swift da la bienvenida al nuevo año con un mensaje optimista.</description>
+      <pubDate>Sat, 02 Jan 2027 07:46:40 +0000</pubDate>
+      <guid isPermaLink="false">f8eb209a-65af-4a97-b395-4e2a544d32e7</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-02.mp3" length="5801302" type="audio/mpeg" />
+      <itunes:duration>00:08:02</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>1 de enero — Fiasco en Atresmedia y adiós a grandes figuras</title>
       <description>Atresmedia vivió un surrealista fiasco en directo durante las Campanadas con llamadas fallidas. Además, el cine despide a la guionista Caroline Thompson y a Louis Pérez, cofundador de Los Lobos. La asistencia a los cines en España creció un treinta y uno por ciento en dos mil veintiséis.</description>
