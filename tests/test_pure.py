@@ -1,7 +1,7 @@
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -336,6 +336,54 @@ def test_texto_entrada_usa_content_si_summary_es_corto():
     assert rf._texto_entrada(entry, 200) == "Un contenido mucho más completo para el guion."
 
 
+def test_texto_entrada_prefiere_content_si_es_mas_rico_que_summary():
+    summary = "Resumen con matices suficientes para superar los doscientos caracteres. " * 3
+    contenido = "Contenido completo con la aclaración importante. " * 30
+    entry = SimpleNamespace(
+        summary=summary,
+        description="",
+        content=[{"value": f"<p>{contenido}</p>"}],
+    )
+    assert len(summary) >= 200
+    assert rf._texto_entrada(entry, 1200).startswith("Contenido completo con la aclaración importante.")
+
+
+def test_texto_entrada_usa_summary_si_es_mas_largo_que_content():
+    summary = "Resumen más rico y detallado que el contenido. " * 20
+    entry = SimpleNamespace(
+        summary=summary,
+        description="",
+        content=[{"value": "<p>Corto.</p>"}],
+    )
+    assert rf._texto_entrada(entry, 1200).startswith("Resumen más rico y detallado")
+
+
+class _EntradaFeed(dict):
+    __getattr__ = dict.__getitem__
+
+
+def test_fetch_recent_entries_amplia_el_material_a_1200_caracteres(monkeypatch):
+    texto_largo = " ".join(f"palabra{i}" for i in range(300)) + "."
+    entry = _EntradaFeed(
+        title="Titular",
+        link="https://example.com/a",
+        summary="",
+        description="",
+        content=[{"value": f"<p>{texto_largo}</p>"}],
+        published_parsed=(2027, 1, 2, 7, 0, 0, 0, 0, 0),
+    )
+    parsed = SimpleNamespace(bozo=False, entries=[entry])
+    monkeypatch.setattr(rf, "_leer_feed", lambda title, url: (title, parsed, None))
+
+    entries = rf.fetch_recent_entries(
+        [("Fuente", "https://example.com/feed")], 24,
+        now=datetime(2027, 1, 2, 9, tzinfo=timezone.utc),
+    )
+
+    assert len(entries[0]["summary"]) > 600
+    assert len(entries[0]["summary"]) <= rf.MATERIAL_MAX_CHARS
+
+
 def test_deduplicar_entradas_por_url_y_titulo():
     entries = [
         {"title": "Una noticia", "link": "https://example.com/a#frag"},
@@ -410,7 +458,8 @@ def _capturar_prompt_segmento(monkeypatch, folder_name, word_budget):
         "summary": "Resumen",
         "published": datetime.now(),
     }
-    rf.build_folder_segment(folder_name, [entry], None, word_budget, dt=datetime.now())
+    rf.build_folder_segment(folder_name, [entry], None, word_budget,
+                            dt=datetime.now(), verify=False)
     return capturado
 
 
@@ -419,6 +468,115 @@ def test_instrucciones_de_sistema_genericas():
     assert "podcast de noticias y actualidad" in rf.SYSTEM_META
     assert "podcast diario" not in rf.SYSTEM_LOCUTOR
     assert "podcast diario" not in rf.SYSTEM_META
+
+
+def test_system_locutor_reglas_de_veracidad_ampliadas():
+    reglas = rf.SYSTEM_LOCUTOR.lower()
+    for fragmento in [
+        "no inventes títulos",
+        "no fundas dos hechos",
+        "no amplíes periodos",
+        "no los ocultes",
+        "la fuente directa",
+    ]:
+        assert fragmento in reglas
+
+
+def test_build_folder_segment_verifica_antes_de_normalizar(monkeypatch):
+    llamadas = []
+
+    def fake_generate(client, claude_client, prompt, system_instruction=None, **kwargs):
+        llamadas.append({"prompt": prompt, "system": system_instruction})
+        if len(llamadas) == 1:
+            return "El precio sube 7,4 euros según la fuente.", False
+        return "El precio sube 8,5 euros según la fuente.", False
+
+    monkeypatch.setattr(rf, "generate_script", fake_generate)
+    entry = {
+        "feed": "Fuente",
+        "title": "Titular",
+        "summary": "El precio sube 8,5 euros.",
+        "published": datetime.now(),
+    }
+
+    salida = rf.build_folder_segment("GEEK", [entry], None, 120, dt=datetime.now())
+
+    assert len(llamadas) == 2
+    assert "El precio sube 7,4 euros" in llamadas[1]["prompt"]
+    assert "El precio sube 8,5 euros" in llamadas[1]["prompt"]
+    assert llamadas[1]["system"] == rf.SYSTEM_VERIFICADOR
+    assert salida == "El precio sube ocho coma cinco euros según la fuente."
+
+
+def test_build_folder_segment_usa_borrador_si_falla_verificacion(monkeypatch):
+    llamadas = []
+
+    def fake_generate(client, claude_client, prompt, system_instruction=None, **kwargs):
+        llamadas.append(prompt)
+        if len(llamadas) == 1:
+            return "Borrador inicial con 8,5.", False
+        raise RuntimeError("fallo del revisor")
+
+    monkeypatch.setattr(rf, "generate_script", fake_generate)
+    entry = {
+        "feed": "Fuente",
+        "title": "Titular",
+        "summary": "Resumen",
+        "published": datetime.now(),
+    }
+
+    salida = rf.build_folder_segment("GEEK", [entry], None, 120, dt=datetime.now())
+
+    assert len(llamadas) == 2
+    assert salida == "Borrador inicial con ocho coma cinco."
+
+
+def test_build_folder_segment_usa_borrador_si_verificacion_truncada(monkeypatch):
+    llamadas = []
+
+    def fake_generate(client, claude_client, prompt, system_instruction=None, **kwargs):
+        llamadas.append(prompt)
+        if len(llamadas) == 1:
+            return "Borrador inicial con 8,5.", False
+        return "Texto revisado que no debe usarse.", True
+
+    monkeypatch.setattr(rf, "generate_script", fake_generate)
+    entry = {
+        "feed": "Fuente",
+        "title": "Titular",
+        "summary": "Resumen",
+        "published": datetime.now(),
+    }
+
+    salida = rf.build_folder_segment("GEEK", [entry], None, 120, dt=datetime.now())
+
+    assert len(llamadas) == 2
+    assert salida == "Borrador inicial con ocho coma cinco."
+
+
+def test_build_audiencia_dos30_verifica_el_resumen(monkeypatch):
+    llamadas = []
+
+    def fake_generate(client, claude_client, prompt, system_instruction=None, **kwargs):
+        llamadas.append({"prompt": prompt, "system": system_instruction})
+        if len(llamadas) == 1:
+            return "El liderazgo es del 14,0%.", False
+        return "El liderazgo es del 15,1%.", False
+
+    monkeypatch.setattr(rf, "generate_script", fake_generate)
+    entry = {
+        "title": "CURVAS ESP DESPUÉS",
+        "summary": "El liderazgo es del 15,1%.",
+        "published": datetime(2027, 1, 2, 8, 38, tzinfo=timezone.utc),
+    }
+
+    salida = rf.build_audiencia_dos30_segment(entry, datetime.now(timezone.utc), None)
+
+    assert len(llamadas) == 2
+    assert "El liderazgo es del 14,0%." in llamadas[1]["prompt"]
+    assert "El liderazgo es del 15,1%." in llamadas[1]["prompt"]
+    assert llamadas[1]["system"] == rf.SYSTEM_VERIFICADOR
+    assert salida == "El liderazgo es del quince coma uno por ciento."
 
 
 def test_prompt_segmento_sin_filtro_obsoleto_de_variety(monkeypatch):

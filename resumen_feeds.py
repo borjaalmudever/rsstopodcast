@@ -114,6 +114,11 @@ FINAL_MASTER_LRA = 7
 FEED_FETCH_RETRIES = 2
 FEED_RETRY_DELAY_SEC = 1.0
 
+# Texto máximo por entrada que se envía al modelo. 1.200 caracteres dan
+# contexto suficiente (matices, cifras desglosadas, críticas) sin disparar
+# el tamaño del prompt.
+MATERIAL_MAX_CHARS = 1200
+
 
 def escribir_texto_atomico(path, texto: str, encoding: str = "utf-8"):
     """Escribe un fichero vía temporal + os.replace, para no dejarlo a medias
@@ -569,8 +574,10 @@ def recortar_texto_a_frase(texto: str, max_chars: int) -> str:
 def _texto_entrada(entry, max_chars: int, parrafos: bool = False) -> str:
     """Texto de una entrada de feed: summary o content, limpio y recortado.
 
-    Se usa el content si el summary falta o es demasiado escueto; en el
-    resto de casos manda el summary, que suele venir ya curado por el feed.
+    Se elige el texto más rico de los dos (el más largo tras limpiar HTML):
+    muchas fuentes traen un summary breve y un content con el artículo
+    completo, y el modelo necesita esos matices para no inventar ni omitir
+    contexto.
     """
     summary = strip_html(getattr(entry, "summary", "") or getattr(entry, "description", ""),
                          parrafos=parrafos)
@@ -582,7 +589,7 @@ def _texto_entrada(entry, max_chars: int, parrafos: bool = False) -> str:
             break
     if not summary:
         elegido = content
-    elif content and len(summary) < 200 and len(content) > len(summary):
+    elif content and len(content) > len(summary):
         elegido = content
     else:
         elegido = summary
@@ -742,7 +749,7 @@ def fetch_recent_entries(feeds: list, hours: int, max_entries: int = 40,
             entries.append({
                 "feed": aplicar_pronunciaciones(feed_title),
                 "title": strip_html(entry.get("title", "") or "Sin título"),
-                "summary": _texto_entrada(entry, max_chars=600),
+                "summary": _texto_entrada(entry, max_chars=MATERIAL_MAX_CHARS),
                 "link": entry.get("link", "") or "",
                 "published": published,
             })
@@ -822,7 +829,7 @@ def fetch_audiencia_dos30(now: datetime):
     return {
         "feed": "Dos30 (AUDIENCIAS DE AYER)",
         "title": strip_html(titulo),
-        "summary": _texto_entrada(ultima, max_chars=600),
+        "summary": _texto_entrada(ultima, max_chars=MATERIAL_MAX_CHARS),
         "link": ultima.get("link", "") or "",
         "published": pub,
     }
@@ -986,7 +993,27 @@ VERACIDAD
 - No deduzcas causas, consecuencias, comparaciones ni relaciones entre noticias que la fuente no diga explícitamente.
 - Si el material presenta algo como rumor, filtración, previsión o acusación no confirmada, no lo presentes como hecho: usa "según", "apunta", "podría" o la fórmula con la que lo matice la fuente.
 - No uses adjetivos interpretativos o sensacionalistas ("trágico", "arrasó", "conmovió profundamente" y similares) salvo que aparezcan en el material; cuenta el hecho con un tono neutro.
-- No atribuyas declaraciones ni intenciones que no aparezcan recogidas en el material."""
+- No atribuyas declaraciones ni intenciones que no aparezcan recogidas en el material.
+- No inventes títulos, fechas, cifras, nombres ni detalles que no aparezcan explícitos en el material. Si falta un dato (por ejemplo, el título de una obra o una fecha), omítelo; no lo completes de memoria ni lo deduzcas.
+- No fundas dos hechos o fechas distintos del mismo material en uno solo ni presentes un anuncio, avance o teaser como si fuera el hecho posterior.
+- No amplíes periodos, cantidades, modelos, versiones ni plurales: si la fuente habla de una serie, de un periodo concreto o de un modelo concreto, no lo presentes como varios, como un periodo mayor o como otro modelo.
+- Si la fuente menciona críticas, protestas, aclaraciones, acusaciones o riesgos relevantes para entender la noticia, no los ocultes: menciónalos brevemente y con atribución, con el mismo tono neutro.
+- La fuente directa es el medio del material. Si ese medio cita a otro, dilo explícitamente ("según X, que cita a Y"); no atribuyas a un medio algo que no ha publicado ni presentes valoraciones o citas como hechos objetivos."""
+
+
+SYSTEM_VERIFICADOR = SYSTEM_LOCUTOR + """
+
+TAREA DE VERIFICACIÓN
+No escribes un guion nuevo: revisas un borrador existente contra los materiales originales que se te dan en el encargo.
+
+- Comprueba cada afirmación del borrador contra los materiales y corrige o elimina lo que no esté respaldado.
+- Corrige títulos, fechas, cifras, nombres, alcances, plurales o atribuciones imprecisas.
+- Si el borrador omite un matiz crítico que sí aparece en los materiales y cambia el sentido, añádelo brevemente y con atribución.
+- No añadas información que no esté en los materiales.
+- Conserva la extensión aproximada, el arranque, el cierre, el tono y el formato hablado del borrador; no metas saludos, presentaciones, despedidas ni markdown.
+- Si no hay nada que corregir, devuelve el borrador tal cual.
+
+Devuelve únicamente el texto final revisado, sin explicaciones ni avisos."""
 
 SYSTEM_META = """Eres el editor de un podcast de noticias y actualidad en español de España.
 
@@ -1219,6 +1246,82 @@ def registrar_avisos_linter(avisos: list, etiqueta: str):
         print(f"  [aviso] linter '{etiqueta}': " + "; ".join(avisos))
 
 
+def verificar_segmento(texto: str, material: str, etiqueta: str,
+                       word_budget: int, client, claude_client=None) -> str:
+    """Pase de verificación factual de un segmento contra sus materiales.
+
+    Devuelve el texto corregido por el modelo o, ante cualquier fallo o
+    salida sospechosa (vacía, truncada, demasiado corta o larga), el
+    borrador original intacto para no romper el episodio.
+    """
+    if not (texto or "").strip():
+        return texto
+
+    prompt = f"""Revisa este borrador ({etiqueta}) contra sus materiales originales.
+
+MATERIALES ORIGINALES
+{material}
+
+BORRADOR
+{texto}
+
+ENCARGO
+Comprueba cada afirmación del borrador contra los materiales y corrige solo
+lo que no esté respaldado o sea impreciso:
+- títulos, fechas, cifras, nombres, modelos, versiones, periodos o plurales
+  que no coincidan con los materiales o los amplíen;
+- hechos o fechas distintos que el borrador mezcle como si fueran uno;
+- atribuciones al medio equivocado o a un medio que solo aparece citado por
+  otro;
+- valoraciones, opiniones o citas presentadas como hechos objetivos;
+- críticas, protestas, aclaraciones, acusaciones o riesgos relevantes que la
+  fuente destaque y el borrador oculte o edulcore.
+Si el borrador omite un matiz crítico que sí está en los materiales, añádelo
+brevemente y con atribución. No añadas ninguna información que no esté en los
+materiales. Conserva la extensión aproximada del borrador (unas {word_budget}
+palabras), el arranque, el cierre, el tono y el formato hablado; no metas
+saludos, presentaciones, despedidas ni markdown. Si no hay nada que corregir,
+devuelve el borrador tal cual.
+
+Devuelve únicamente el texto final revisado, sin explicaciones ni avisos."""
+
+    try:
+        revisado, truncado = generate_script(
+            client, claude_client, prompt,
+            system_instruction=SYSTEM_VERIFICADOR,
+            max_output_tokens=_tope_tokens(word_budget),
+        )
+    except Exception as e:
+        print(f"  [aviso] verificación '{etiqueta}' falló ({str(e)[:120]}); "
+              f"se usa el borrador sin revisar")
+        return texto
+
+    if truncado:
+        print(f"  [aviso] verificación '{etiqueta}' se quedó sin espacio de tokens; "
+              f"se usa el borrador sin revisar")
+        return texto
+
+    revisado = recortar_a_frase_completa(limpiar_texto_guion(revisado))
+    if not revisado.strip():
+        print(f"  [aviso] verificación '{etiqueta}' devolvió texto vacío; "
+              f"se usa el borrador sin revisar")
+        return texto
+
+    palabras_borrador = contar_palabras(texto)
+    palabras_revisado = contar_palabras(revisado)
+    minimo = max(1, int(palabras_borrador * 0.6))
+    maximo = int(word_budget * 1.4)
+    if palabras_revisado < minimo or palabras_revisado > maximo:
+        print(f"  [aviso] verificación '{etiqueta}' devolvió {palabras_revisado} palabras "
+              f"(borrador: {palabras_borrador}, presupuesto: {word_budget}); "
+              f"se usa el borrador sin revisar")
+        return texto
+
+    if revisado != texto:
+        print(f"  [info] verificación '{etiqueta}': se aplican correcciones")
+    return revisado
+
+
 # Muestra de tono y formato. Gemini aprende más de un ejemplo que de otra
 # viñeta de reglas: aquí ve de un vistazo la prosa corrida, la fuente citada
 # dentro de la frase, las cifras con letras y el enlace entre dos temas
@@ -1227,7 +1330,8 @@ def registrar_avisos_linter(avisos: list, etiqueta: str):
 EJEMPLO_SEGMENTO = """El Confidencial cuenta que la compañía cerrará su planta de Vitoria a final de año, con unos cuatrocientos empleos afectados; la dirección lo achaca a la caída de pedidos, aunque el comité de empresa lo discute y ya ha convocado paros para la semana que viene. Con esto enlaza otra historia que publica Expansión: el sector encadena tres trimestres de descensos y las previsiones para el año que viene tampoco invitan al optimismo."""
 
 
-def build_audiencia_dos30_segment(entry: dict, dt: datetime, client, claude_client=None) -> str:
+def build_audiencia_dos30_segment(entry: dict, dt: datetime, client, claude_client=None,
+                                  verify: bool = True) -> str:
     """Resume la publicación de Dos30 con las audiencias de ayer. Va en su
     propia llamada para poder cerrarla siempre con Directo al Grano y Y ahora
     Sonsoles, y dejar después el paso fijo a las noticias de televisión."""
@@ -1240,10 +1344,11 @@ def build_audiencia_dos30_segment(entry: dict, dt: datetime, client, claude_clie
         local = pub.astimezone(TZ_LOCAL)
         fecha = f"{DIAS_ES[local.weekday()]} {local.day} de {MESES_ES[local.month - 1]}"
 
+    material = f"- {entry.get('title', '')} (publicado el {fecha}): {entry.get('summary', '')}"
     prompt = f"""Sección de televisión del episodio de hoy: resumen de las audiencias de ayer publicadas por Dos30.
 
 MATERIAL (título, fecha de publicación y resumen):
-- {entry.get('title', '')} (publicado el {fecha}): {entry.get('summary', '')}
+{material}
 
 ENCARGO
 Escribe el segmento hablado con las audiencias de ayer, en unas 250 palabras.
@@ -1275,13 +1380,18 @@ Responde solo con el texto del segmento."""
     if text_recortado != text:
         motivo = "se quedó sin espacio de tokens" if truncated else "terminó a media frase"
         print(f"  [aviso] el resumen de Dos30 {motivo}, se recorta a la última frase completa")
+    if verify:
+        text_recortado = verificar_segmento(
+            text_recortado, material, "Dos30", 250, client,
+            claude_client=claude_client)
     registrar_avisos_linter(
         validar_texto_guion(text_recortado, word_budget=250), "Dos30")
     return normalize_for_tts(text_recortado)
 
 
 def build_folder_segment(folder_name: str, entries: list, client, word_budget: int,
-                          dt: datetime = None, claude_client=None) -> str:
+                          dt: datetime = None, claude_client=None,
+                          verify: bool = True) -> str:
     if not entries:
         return ""
 
@@ -1404,6 +1514,10 @@ Responde solo con el texto del segmento."""
     if text_recortado != text:
         motivo = "se quedó sin espacio de tokens" if truncated else "terminó a media frase"
         print(f"  [aviso] el segmento '{folder_name}' {motivo}, se recorta a la última frase completa")
+    if verify:
+        text_recortado = verificar_segmento(
+            text_recortado, articles_text, f"segmento '{folder_name}'",
+            word_budget, client, claude_client=claude_client)
     registrar_avisos_linter(
         validar_texto_guion(text_recortado, word_budget=word_budget),
         f"segmento '{folder_name}'",
