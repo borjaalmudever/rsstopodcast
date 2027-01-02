@@ -6032,5 +6032,40 @@
         "start_ms": 476055
       }
     ]
+  },
+  {
+    "guid": "77106f6d-017d-4f7d-af27-09d5404fade5",
+    "title": "2 de enero — Luto en la comedia española por Raúl Cimas",
+    "description": "El mundo de la televisión y la cultura llora la repentina muerte del actor y cómico Raúl Cimas a los cincuenta años a causa de un infarto. La uno se corona como la cadena líder del día y del mes gracias a grandes datos de audiencia. Además, Antena tres recupera el liderazgo en las campanadas de Nochevieja.",
+    "pub_date": "2027-01-02T15:21:38.789512+00:00",
+    "mp3_url": "https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-02.mp3",
+    "file_size": 5830563,
+    "duration_seconds": 363,
+    "chapters": [
+      {
+        "title": "Introducción",
+        "start_ms": 0
+      },
+      {
+        "title": "TELEVISIÓN",
+        "start_ms": 18062
+      },
+      {
+        "title": "GEEK",
+        "start_ms": 122973
+      },
+      {
+        "title": "CULTURA POP",
+        "start_ms": 215681
+      },
+      {
+        "title": "POPCORN",
+        "start_ms": 311837
+      },
+      {
+        "title": "Cierre",
+        "start_ms": 357120
+      }
+    ]
   }
 ]
