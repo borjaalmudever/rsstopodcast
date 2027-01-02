@@ -14,9 +14,18 @@
       <link>https://borja.almudever.com</link>
     </image>
     <itunes:category text="News" />
-    <lastBuildDate>Sat, 02 Jan 2027 11:02:02 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:26:31 +0000</lastBuildDate>
     <ttl>60</ttl>
     
+    <item>
+      <title>2 de enero — Luto en la comedia española por Raúl Cimas</title>
+      <description>El mundo de la televisión y la cultura llora la repentina muerte del actor y cómico Raúl Cimas a los cincuenta años a causa de un infarto. La uno se corona como la cadena líder del día y del mes gracias a grandes datos de audiencia. Además, Antena tres recupera el liderazgo en las campanadas de Nochevieja.</description>
+      <pubDate>Sat, 02 Jan 2027 15:21:38 +0000</pubDate>
+      <guid isPermaLink="false">77106f6d-017d-4f7d-af27-09d5404fade5</guid>
+      <enclosure url="https://borjaalmudever.github.io/rsstopodcast/audio/episodio_2027-01-02.mp3" length="5830563" type="audio/mpeg" />
+      <itunes:duration>00:06:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>2 de enero — Antena tres lidera las Campanadas y audiencias de televisión</title>
       <description>La uno arrasa en audiencias de televisión mientras Antena tres gana el liderazgo en las Campanadas. Además, Apple rompe una tradición en dos mil veintiséis y Taylor Swift da la bienvenida al nuevo año con un mensaje optimista.</description>
